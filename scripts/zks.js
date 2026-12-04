@@ -528,12 +528,25 @@ async function youtubeToken() {
   if (!r.ok || !r.body.access_token) throw new Error('YouTube token refresh failed: ' + JSON.stringify(r.body).slice(0, 200));
   return r.body.access_token;
 }
+// YouTube rejects the whole upload ("invalid video keywords", seen on Infax 2026-11-16) for tags with <>",
+// characters, very long tags or > 500 characters in total: clean, dedupe and cap them
+function ytTags(list) {
+  const out = []; let total = 0;
+  for (const h of list || []) {
+    const t = String(h).replace(/^#+/, '').replace(/[<>",#]/g, '').replace(/\s+/g, ' ').trim();
+    if (!t || t.length > 30 || out.some((x) => x.toLowerCase() === t.toLowerCase())) continue;
+    const cost = t.length + (t.includes(' ') ? 2 : 0) + 1;
+    if (total + cost > 450 || out.length >= 15) break;
+    out.push(t); total += cost;
+  }
+  return out;
+}
 async function publishYouTube(s) {
   const tok = await youtubeToken();
-  const g = s.gen, tags = (g.hashtags || []).map((h) => h.replace(/^#/, ''));
+  const g = s.gen, tags = ytTags(g.hashtags);
   const meta = {
     snippet: { title: g.title.replace(/[<>]/g, '').slice(0, 100), description: `${g.caption}\n\n${(g.hashtags || []).join(' ')} #Shorts`.replace(/[<>]/g, '').slice(0, 4900),
-      tags: tags.slice(0, 15), categoryId: ENV.YT_CATEGORY || '22', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
+      tags, categoryId: ENV.YT_CATEGORY || '22', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
     status: { privacyStatus: ENV.YT_PRIVACY || 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
   };
   const size = fs.statSync(s.output).size;
