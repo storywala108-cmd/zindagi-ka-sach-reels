@@ -50,12 +50,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      # Ubuntu's own FFmpeg is too old (needs libass/harfbuzz 7+); same static build as Infax
-      - name: Install FFmpeg 9.0 (static)
+      # BtbN renames its release files with every FFmpeg version (n9.0 -> n9.1 broke every run on 2026-12-04):
+      # look the current "nX.Y ... linux64-gpl" file up in the release, fall back to the stable master build
+      - name: Install FFmpeg (static, BtbN)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -fsSL -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.0-latest-linux64-gpl-9.0.tar.xz
+          URL=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest \
+            | python3 -c "import sys,json,re; a=sorted(x['browser_download_url'] for x in json.load(sys.stdin)['assets'] if re.match(r'ffmpeg-n[0-9].*-linux64-gpl-[0-9.]+\.tar\.xz$', x['name'])); print(a[-1] if a else '')")
+          [ -n "$URL" ] || URL=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          echo "FFmpeg: $URL"
+          curl -fsSL --retry 3 -o /tmp/ff.tar.xz "$URL"
           mkdir -p /tmp/ff && tar -xf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
           echo "/tmp/ff/bin" >> "$GITHUB_PATH"
+          /tmp/ff/bin/ffmpeg -hide_banner -version | head -1
 
       # word timings (faster-whisper small) + Kokoro fallback voice
       - name: Voice tools
