@@ -32,6 +32,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   reel:
@@ -125,3 +126,22 @@ jobs:
           git config user.email "zks-reel-bot@users.noreply.github.com"
           git add logs/used-topics.txt logs/posts.csv 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "reel state ${{ github.run_number }}" && git pull -q --rebase && git push -q)
+
+      # runs failed silently for 9 days in December 2026: the first failure opens one issue assigned to the owner
+      # (GitHub emails it), later failures add nothing, and the next good run closes it
+      - name: Alert on failure
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          T="Reels are failing"
+          N=$(gh issue list --state open --json number,title -q ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ "$RESULT" = "success" ]; then
+            [ -z "$N" ] || gh issue close "$N" --comment "Working again: $RUN_URL"
+          elif [ -z "$N" ]; then
+            WHY=$(grep -h "FAILED" logs/reel.log 2>/dev/null | tail -1 | cut -c1-300)
+            gh issue create --title "$T" --assignee "$GITHUB_REPOSITORY_OWNER" --body "No new reel is made or posted until this is fixed. ${WHY:-See the log.} $RUN_URL"
+          fi
