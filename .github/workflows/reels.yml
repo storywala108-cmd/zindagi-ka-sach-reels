@@ -2,10 +2,9 @@ name: Zindagi Ka Sach Reels
 
 on:
   schedule:
-    # GitHub cron is UTC and usually starts 30-60 min late: 02:45 + 11:45 UTC (8:15 AM + 5:15 PM IST) lands ~9 AM + ~6 PM IST
-    - cron: '45 2,11 * * *'
-    # stock maker: every 4 hours (IST ~1:50, 5:50, 9:50 AM/PM), tops the Drive stock up to 5 reels
-    - cron: '20 20,0,4,8,12,16 * * *'
+    # GitHub skips many scheduled runs, so look every half hour; scripts/due.js decides what is due (9 AM + 6 PM IST
+    # reel, or topping up the Drive stock), and most looks end after a few seconds
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -35,13 +34,31 @@ permissions:
   issues: write
 
 jobs:
-  reel:
+  plan:
     # pause switch: repository variable AUTO_POST=off stops scheduled runs; hand-started runs always go
     if: github.event_name != 'schedule' || vars.AUTO_POST != 'off'
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.due.outputs.mode }}
+      slot: ${{ steps.due.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # the newest state, also when this run waited for another one
+      - id: due
+        env:
+          ASKED: ${{ inputs.mode }}
+        run: if [ "${{ github.event_name }}" = "schedule" ]; then node scripts/due.js; else echo "mode=$ASKED"; fi | tee -a "$GITHUB_OUTPUT"
+
+  reel:
+    needs: plan
+    if: needs.plan.outputs.mode != 'none'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -101,7 +118,8 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE_YT: ${{ inputs.youtube }}
           PYTHON: python
-          MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '45 2,11 * * *' && 'publish' || 'stock') || inputs.mode }}
+          MODE: ${{ needs.plan.outputs.mode }}
+          SLOT: ${{ needs.plan.outputs.slot }}
         run: |
           if [ "$MODE" = "fresh" ]; then node scripts/zks.js all "${{ inputs.topic }}"; else node scripts/zks.js "$MODE"; fi
 
@@ -124,7 +142,7 @@ jobs:
           rm -f .env
           git config user.name "zks-reel-bot"
           git config user.email "zks-reel-bot@users.noreply.github.com"
-          git add logs/used-topics.txt logs/posts.csv 2>/dev/null || true
+          for f in logs/used-topics.txt logs/posts.csv logs/last-slot.txt logs/last-stock.txt; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -q -m "reel state ${{ github.run_number }}" && git pull -q --rebase && git push -q)
 
       # runs failed silently for 9 days in December 2026: the first failure opens one issue assigned to the owner

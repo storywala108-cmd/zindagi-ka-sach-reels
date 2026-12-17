@@ -685,7 +685,11 @@ async function stepPost(s) {
   const secs = preflight(s);
   if (!/^true$/i.test(ENV.POST_ENABLED || '')) { log('POST_ENABLED is not true → not posted (dry run)'); s.posted = { fb: 'dry-run' }; return; }
   s.posted = s.posted || {};
-  if (!s.posted.fb) { s.posted.fb = await publishFacebook(s); saveState(s); log('facebook posted: ' + s.posted.fb); }
+  if (!s.posted.fb) {
+    const served = () => { if (process.env.SLOT) fs.writeFileSync(path.join(DIR.logs, 'last-slot.txt'), process.env.SLOT + '\n', 'utf8'); }; // for due.js
+    try { s.posted.fb = await publishFacebook(s); } catch (e) { if (e.maybePosted) served(); throw e; } // perhaps public: no second try
+    served(); saveState(s); log('facebook posted: ' + s.posted.fb);
+  }
   // Instagram is a separate step: its failure never blocks or repeats the Facebook post (new features default OFF)
   if (/^true$/i.test(ENV.IG_ENABLED || '') && !s.posted.ig) {
     try { s.posted.ig = await publishInstagram(s); log('instagram posted: ' + s.posted.ig); }
@@ -706,6 +710,8 @@ async function make(topic) {
   // the whole story must fit Facebook's 90 s limit: a too-long one is retold tighter (still complete), max 2 times
   // Instagram gets its own shortened copy, so the story only has to fit Facebook (minus the cover card)
   const maxSecs = FB_MAX - THUMB_SECS;
+  // one tiny picture first: without picture quota today, stop before spending the story and voice quota
+  await cfImage('a clay pot', path.join(runDir(s.runId), 'probe.png'), [], 256, OBJECT_STYLE);
   for (let k = 0; ; k++) {
     await stepScript(s, topic, k, maxSecs); saveState(s);
     await stepVoice(s); saveState(s);
@@ -737,6 +743,7 @@ async function stock() {
   need('DRIVE_REFRESH_TOKEN'); drive.init(ENV);
   const fid = await drive.folder(STOCK_FOLDER);
   const target = parseInt(ENV.STOCK_TARGET || '5', 10), perRun = parseInt(ENV.STOCK_PER_RUN || '3', 10);
+  fs.writeFileSync(path.join(DIR.logs, 'last-stock.txt'), new Date().toISOString() + '\n', 'utf8'); // due.js waits 4 hours from here
   let have = (await stockItems(fid)).length;
   log(`stock: ${have}/${target} reels in Drive`);
   for (let made = 0; have < target && made < perRun; made++) {
