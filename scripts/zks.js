@@ -12,10 +12,17 @@ const ROOT = process.env.REEL_ROOT || path.resolve(__dirname, '..');
 const DIR = { temp: path.join(ROOT, 'temp'), output: path.join(ROOT, 'output'), logs: path.join(ROOT, 'logs'), music: path.join(ROOT, 'music'), fonts: path.join(ROOT, 'fonts') };
 const FPS = 30, W = 1080, H = 1920, IMG = 1000, IMG_X = 40, IMG_Y = 430;
 const CF_MODEL = '@cf/black-forest-labs/flux-2-klein-4b';
-// our own look: soft storybook doodles, never the reference page's characters or watermark
-const STYLE = 'soft hand-drawn storybook illustration, simple stick-figure people with round heads and dot eyes, thin black ink outlines, '
-  + 'warm cream paper background, muted earthy watercolor fills, gentle shading, minimal clean composition, square frame, '
+// our own look: soft storybook doodles, never another page's characters or watermark
+const INK = 'clean thin black ink outlines, muted earthy watercolor colours';
+const FRAME = ', a full detailed Indian background that shows the place, soft light, gentle vignette, '
+  + 'ONE single picture filling the whole square frame edge to edge (no panels, no collage, no split screen, no white border, no oval vignette cut-out), '
   + 'absolutely no text, letters, numbers, signs or watermark';
+const DOODLE = 'soft hand-drawn storybook doodle, people are simple cartoon figures with a big perfectly round plain white ball-shaped head (pure white face and hands, never skin-coloured, also in close-ups no realistic face), two small black dot eyes, '
+  + 'tiny expressive eyebrows and mouth, thin plain white arms and legs, flat simple Indian clothes, ' + INK;
+const STYLE = DOODLE + FRAME;
+const THING_STYLE = 'soft hand-drawn storybook doodle of a place or an object, objects have no face, nobody in the picture, ' + INK + FRAME;
+const OBJECT_STYLE = 'soft hand-drawn storybook doodle of one single object without a face, ' + INK + ', empty flat plain white background, no people, no text';
+const PORTRAIT_STYLE = DOODLE + ', empty flat plain white background with nothing else in the picture, no ground, no buildings, no plants, no text';
 
 // ---------- env + logging ----------
 function loadEnv() {
@@ -69,32 +76,84 @@ const SCHEMA = {
   type: 'OBJECT',
   properties: {
     topic: { type: 'STRING' }, title: { type: 'STRING' },
+    characters: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, look: { type: 'STRING' } }, required: ['name', 'look'] } },
+    object: { type: 'OBJECT', properties: { name: { type: 'STRING' }, look: { type: 'STRING' } }, required: ['name', 'look'] },
     hook: { type: 'OBJECT', properties: { line1: { type: 'STRING' }, line2: { type: 'STRING' }, highlight: { type: 'STRING' } }, required: ['line1', 'line2', 'highlight'] },
-    scenes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { hi: { type: 'STRING' }, roman: { type: 'STRING' }, image: { type: 'STRING' } }, required: ['hi', 'roman', 'image'] } },
+    scenes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { hi: { type: 'STRING' }, roman: { type: 'STRING' }, who: { type: 'ARRAY', items: { type: 'STRING' } }, image: { type: 'STRING' } }, required: ['hi', 'roman', 'who', 'image'] } },
     caption: { type: 'STRING' }, hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
   },
-  required: ['topic', 'title', 'hook', 'scenes', 'caption', 'hashtags'],
+  required: ['topic', 'title', 'characters', 'object', 'hook', 'scenes', 'caption', 'hashtags'],
+  propertyOrdering: ['topic', 'title', 'characters', 'object', 'hook', 'scenes', 'caption', 'hashtags'],
+};
+// the story is thought out and judged before it is cut into pictures (2026-12-16: written in one go it came out choppy)
+const STORY_SCHEMA = {
+  type: 'OBJECT',
+  properties: {
+    ideas: { type: 'ARRAY', items: { type: 'OBJECT', properties: { steps: { type: 'ARRAY', items: { type: 'STRING' } }, twist: { type: 'STRING' }, weakness: { type: 'STRING' }, score: { type: 'INTEGER' } }, required: ['steps', 'twist', 'weakness', 'score'] } },
+    best: { type: 'STRING' }, story: { type: 'STRING' },
+  },
+  required: ['ideas', 'best', 'story'], propertyOrdering: ['ideas', 'best', 'story'],
 };
 const readList = (f) => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8').split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith('#')); } catch { return []; } };
-function scriptPrompt(topic) {
-  const used = readList('logs/used-topics.txt').slice(-60);
-  const avoid = readList('avoid-topics.txt');
-  return `You write short Hindi story reels for the Facebook page "Zindagi Ka Sach": every reel is ONE short original story or parable (people, animals, a village, a city, an office, a family) that ends on a sharp life lesson about human nature, money, relationships, patience, society or "the system".
-${topic ? `Story idea from the owner: "${topic}"` : 'Invent a fresh, surprising story idea yourself.'}
-It must feel hand-written by a real Indian storyteller: simple spoken Hindi, short sentences, a twist near the end, and a last line that hits hard. Never preachy, no "आइए जानते हैं", no "तो दोस्तों", no "क्या आप जानते हैं".
-Never reuse any of these story ideas (ours, already posted):
-${used.length ? used.map((u) => '  - ' + u).join('\n') : '  (none yet)'}
-Never tell any of these well-known stories of another page (they must stay different):
-${avoid.length ? avoid.map((u) => '  - ' + u).join('\n') : '  (none)'}
+const STORY_KINDS = [
+  'an honest simple person finds or is given something, does the right thing, and a greedy person who tries to grab it brings it to them in the end',
+  'two brothers, friends or neighbours make different choices about the same thing, and time shows which choice was right',
+  'a clever trick by an ordinary poor person that gets justice from someone powerful without any fight',
+  'a small kindness to a stranger or an animal that comes back years later in a form nobody expected',
+  'someone judges a person by their looks or work, and a chain of events makes them depend on exactly that person',
+  'a parent and a grown child: a misunderstanding that only an object left behind explains',
+  'a secret or a rumour passes from mouth to mouth and returns to the one who started it',
+  'a trader, shopkeeper or employee cheats in a tiny way every day, and that tiny thing itself exposes them',
+  'someone gets a wish, a shortcut or easy money, and must decide what it is really worth',
+];
+function storyPrompt(topic, words) {
+  const used = readList('logs/used-topics.txt'), avoid = readList('avoid-topics.txt');
+  // story kinds rotate, so the page is not "arrogant rich man gets punished" every day
+  const kind = STORY_KINDS[used.length % STORY_KINDS.length];
+  return `You are a village elder in North India, famous for stories that nobody can walk away from. Write ONE original story in spoken Hindi for a 60-80 second video.
+${topic ? `Story idea from the owner: "${topic}"` : `Kind of story this time: ${kind}`}
+
+What makes people watch to the end:
+1. The first sentence puts a named person in a concrete, odd or painful event. No introduction, no "वह बहुत ईमानदार था": show it by what they do.
+2. Every event is the CAUSE of the next one. If a step could be taken out, the story is wrong.
+3. Halfway the listener must ask "अब क्या होगा?": a secret told to the wrong person, a hidden thing, a trick, a wrong decision.
+4. The twist comes out of what a character did for their own reason, and turns exactly that act against or in favour of somebody. The listener did not see it coming but says "अरे वाह, सही हुआ!". No magic, no sudden punishment, no lucky accident.
+5. The end shows what the main person finally has or loses, and what they say. Something satisfying or touching, never just "he was ruined and cried".
+6. People act for believable everyday reasons and speak in their own words.
+7. Concrete things one can draw: a pot, a letter, a goat, a lock, a ring. One object should carry the story from start to end.
+
+How it must sound: one flowing tale, as told aloud. Sentences of different length that lean on each other, with पर, तो, जब, तभी, क्योंकि, अगली सुबह, यह सुनकर ... used naturally; never start two sentences in a row the same way, and "इसलिए" at most twice. Easy words a ten-year-old knows. It ends with the lesson in two short plain sentences that grow out of exactly this story and that people would repeat. No "आइए जानते हैं", no "तो दोस्तों", no "क्या आप जानते हैं", no lecture about घमंड.
+
+This is the right tone (do NOT reuse this story):
+"बुढ़िया काकी की एक ही बकरी थी, और वह भी रात को चोरी हो गई। काकी रोई नहीं, सुबह उठकर पूरे गाँव में मिठाई बाँटने लगी। लोगों ने पूछा, काकी, बकरी चोरी हुई और तुम खुश हो? काकी बोली, खुश क्यों न होऊँ, उस बकरी को पागल कुत्ते ने काटा था, जो उसका दूध पिएगा वह बचेगा नहीं। यह बात शाम तक हर घर में पहुँच गई। और अगली सुबह बकरी काकी के आँगन में बँधी थी, साथ में चारे की एक पूरी बोरी भी।"
+
+Never reuse any of these ideas (already posted):
+${used.slice(-60).map((u) => '  - ' + u).join('\n') || '  (none yet)'}
+Never tell these (other people's stories), and no famous tales (Panchatantra, Akbar-Birbal, Tenali Raman, Aesop, WhatsApp forwards):
+${avoid.map((u) => '  - ' + u).join('\n') || '  (none)'}
+
+Return JSON:
+- ideas: 4 clearly different ideas in English. steps: 6-9 steps joined by so / but / just then; twist: the turn in one sentence; weakness: the most honest criticism (predictable? a step without a reason? unclear? seen before?); score 1-10, strict.
+- best: which idea you take and how you repaired its weakness.
+- story: the finished story in Hindi Devanagari, ${words} words including the lesson. Numbers as words. Read it aloud in your head and smooth it until it flows.`;
+}
+function scenePrompt(story) {
+  return `Turn this finished Hindi story into a picture-by-picture video for the Facebook page "Zindagi Ka Sach".
+STORY:
+${story}
+
 Return JSON only:
 - topic: the story idea in 4-8 English words (for our used list).
-- title: Facebook title in Hinglish (Roman letters), max 70 characters, a curiosity question or bold line, ending with one emoji (💀, 😶, 💔, 🔥, 🤯 or ⏳).
-- hook: the text shown on top of the video for the whole reel, Hinglish in Roman letters, like "Bro just exposed the system" / "Har problem permanent nahi hoti": line1 max 22 characters, line2 max 22 characters, highlight = ONE word from line1 or line2 shown in yellow.
-- scenes: 6 to 12 scenes telling the WHOLE story: a beginning, what happens, the twist, a clear ending (what finally happened to the characters), and as the LAST scene the lesson in one sharp line. Never stop halfway or leave the ending open. Together 90-180 spoken words (about 35-80 seconds); use only as many words as the story needs. For each scene:
-  - hi: what the narrator says, in Hindi Devanagari (English words also in Devanagari). Numbers as words.
-  - roman: the SAME words transliterated word by word into simple Hinglish Roman letters (same number of words as hi, same order), e.g. "एक किसान ने" -> "Ek kisaan ne".
-  - image: an English description of ONE square illustration for this moment: who, where, what is happening, the emotion. Keep the same characters looking the same across scenes (describe them the same way each time, e.g. "a thin stick-figure man in a blue shirt"). Do NOT name a drawing style (no "realistic", "photo", "cinematic") and no names of people or brands. Nothing gory or medical-graphic. No text in the image.
-- caption: 1-2 short Hinglish lines (Roman letters) that make people comment, e.g. a question to the viewer.
+- title: Facebook title in Hinglish (Roman letters), max 70 characters, a curiosity question or bold line that does not give the twist away, ending with one emoji (💀, 😶, 💔, 🔥, 🤯 or ⏳).
+- characters: ALL people or animals that appear, also small parts like a shopkeeper (1-5), each with name (as in the story, in Roman letters) and look: fixed appearance in 12-22 English words: age, height and body, hair or head cloth, moustache or not, exact clothes with colours, one thing they always carry or wear. Clearly different from each other at a glance.
+- object: the one thing that carries the story (pot, letter, lock ...): name in 1-3 English words, look in 10-18 English words: material, shape, colour, size, one special mark. It must look the same in every picture.
+- hook: the text on top of the video for the whole reel, Hinglish in Roman letters, like "Har problem permanent nahi hoti": line1 max 22 characters, line2 max 22 characters, highlight = ONE word from line1 or line2 shown in yellow. It must not give the twist away.
+- scenes: cut the story into 18 to 26 pieces in order. Use EVERY word of the story exactly once, unchanged: the pieces joined together are the story again. Each piece is 4-11 words (about 3 seconds), cut where a speaker would breathe or where the picture should change. A piece never runs over the end of a sentence: after । ? or ! a new piece begins. For each:
+  - hi: the piece of the story, unchanged.
+  - roman: the SAME words transliterated word by word into simple Hinglish Roman letters (same number of words, same order), e.g. "एक किसान ने" -> "Ek kisaan ne".
+  - who: names (exactly as in characters) of those visible in this picture, at most 2, plus the object's name whenever the object is visible; empty for a picture of only a place. Never show a person in image who is not listed here, except a small crowd far away.
+  - image: an English description (25-45 words) of ONE picture that shows exactly what happens in THIS piece, so someone with the sound off understands the story. Start with the framing and change it all the time like a film: "Wide view of ...", "Close-up of the hands ...", "Close-up of the face ...", "View from above ...", "Over the shoulder ...", "Low view ...", "Through the window ..."; never the same framing twice in a row, at least 5 close-ups of hands or the key object. Then who does what with which object, body posture (bending, running, sitting, pointing; not just standing), facial expression, the exact place, and the time of day with its light (dawn, noon, evening, moonlit night). The place must change when the story moves. For the lesson, show a moment or object from this story. Use the names; do not repeat their clothes. No drawing style words (no "realistic", "photo", "cinematic"), no brands, nothing gory, no text in the picture.
+- caption: 1-2 short Hinglish lines (Roman letters) that make people comment, e.g. a question about what they would have done.
 - hashtags: 5-7 relevant hashtags.`;
 }
 async function gemini(model, body) {
@@ -102,27 +161,42 @@ async function gemini(model, body) {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': ENV.GEMINI_API_KEY }, body: JSON.stringify(body),
   }, 120000);
 }
-async function stepScript(s, topic, shorter = 0, maxSecs = 88) {
-  const models = (ENV.GEMINI_TEXT_MODELS || 'gemini-3.8-flash,gemini-3.6-flash').split(',').map((m) => m.trim()).filter(Boolean);
-  const extra = shorter ? `\nIMPORTANT: the last version was too long for ${Math.round(maxSecs)} seconds. Tell the SAME complete story (same ending and lesson) more tightly in at most ${Math.round(maxSecs * 2.1) - shorter * 15} spoken words.` : '';
-  const body = { contents: [{ parts: [{ text: scriptPrompt(topic) + extra }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 1.0 } };
-  for (let attempt = 0; attempt < 3; attempt++) {
-    for (const m of models) {
+// the small "lite" models write weak stories (2026-12-16): they only get a turn after the good ones were busy for
+// STORY_ROUNDS rounds, 60 s apart (reels are made hours ahead, so waiting costs nothing)
+async function geminiJson(label, prompt, schema, check) {
+  const all = (ENV.GEMINI_TEXT_MODELS || 'gemini-3.8-flash,gemini-3.6-flash').split(',').map((m) => m.trim()).filter(Boolean);
+  const good = all.filter((m) => !/lite/i.test(m)), rounds = parseInt(ENV.STORY_ROUNDS || '8', 10);
+  const body = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 1.0 } };
+  for (let attempt = 0; attempt <= rounds; attempt++) {
+    for (const m of attempt < rounds && good.length ? good : all) {
       const r = await gemini(m, body);
       const txt = r.body?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
-      if (!r.ok || !txt) { log(`script ${m}: HTTP ${r.status}`); continue; }
-      try {
-        const g = JSON.parse(txt);
-        if (!Array.isArray(g.scenes) || g.scenes.length < 4 || !g.hook) throw new Error('bad shape');
-        g.scenes = g.scenes.filter((x) => x && x.hi && x.image);
-        s.gen = g; s.textModel = m;
-        log(`script OK (${m}): ${g.title} — ${g.scenes.length} scenes`);
-        return;
-      } catch (e) { log(`script ${m}: ${e.message}`); }
+      if (!r.ok || !txt) { log(`${label} ${m}: HTTP ${r.status}`); continue; }
+      try { const g = JSON.parse(txt); check(g); return { g, m }; } catch (e) { log(`${label} ${m}: ${e.message}`); }
     }
-    await sleep(5000);
+    await sleep(60000);
   }
-  throw new Error('Gemini script failed on every model');
+  throw new Error(`Gemini ${label} failed on every model`);
+}
+const wordCount = (x) => String(x).split(/\s+/).filter(Boolean).length;
+async function stepScript(s, topic, shorter = 0) {
+  const st = await geminiJson('story', storyPrompt(topic, shorter ? `at most ${165 - shorter * 20}` : '145-185'), STORY_SCHEMA, (g) => {
+    if (!g.story || wordCount(g.story) < 90) throw new Error(`story too short (${wordCount(g.story || '')} words)`);
+  });
+  s.story = st.g; s.storyModel = st.m;
+  log(`story OK (${st.m}): ${wordCount(st.g.story)} words`);
+  const sc = await geminiJson('script', scenePrompt(st.g.story), SCHEMA, (g) => {
+    if (!Array.isArray(g.scenes) || !g.hook) throw new Error('bad shape');
+    g.scenes = g.scenes.filter((x) => x && x.hi && x.roman && x.image);
+    if (g.scenes.length < 14) throw new Error(`only ${g.scenes.length} scenes (a picture every ~3 s needs 18+)`);
+    const across = g.scenes.filter((x) => /[।?!]["'”’]*\s+\S/.test(x.hi)).length;
+    if (across > 2) throw new Error(`${across} scenes run over a sentence end`);
+    const got = g.scenes.reduce((a, x) => a + wordCount(x.hi), 0), want = wordCount(st.g.story);
+    if (Math.abs(got - want) > want * 0.06) throw new Error(`scenes hold ${got} words, the story has ${want}`);
+    g.characters = (g.characters || []).filter((c) => c && c.name && c.look).slice(0, 5);
+  });
+  s.gen = sc.g; s.textModel = sc.m;
+  log(`script OK (${sc.m}): ${sc.g.title} — ${sc.g.scenes.length} scenes`);
 }
 
 // ---------- step 2: voice (always Gemini TTS Charon) ----------
@@ -188,41 +262,56 @@ async function stepVoice(s) {
   run('ffmpeg', ['-v', 'error', '-y', '-i', trimmed, '-af', `afade=t=out:st=${Math.max(0, td - 0.15).toFixed(3)}:d=0.15,apad=pad_dur=0.6`, voice]);
   s.voiceDur = dur(voice);
   log(`voice OK (${s.voiceEngine}): ${s.voiceDur.toFixed(1)} s`);
-  // word timings: faster-whisper small (my settings), then mapped onto the script's own words
-  const w16 = path.join(rd, 'voice16.wav'), wj = path.join(rd, 'words.json');
-  run('ffmpeg', ['-v', 'error', '-y', '-i', voice, '-ar', '16000', '-ac', '1', w16]);
-  let heard = [];
-  try { run(PY, ['-X', 'utf8', '-I', path.join(__dirname, 'transcribe.py'), w16, wj]); heard = JSON.parse(fs.readFileSync(wj, 'utf8')); }
-  catch (e) { log('transcribe failed, spreading words by length: ' + e.message.slice(0, 120)); }
-  s.timeline = alignScenes(s.gen.scenes, heard, s.voiceDur);
+  s.timeline = alignScenes(s.gen.scenes, voicePauses(voice), s.voiceDur);
 }
-// Each script word gets the start time of the heard word at the same relative position (Whisper's
-// spelling of Hindi is unreliable, its count and timing are good). Roman words follow their scene's span.
-function alignScenes(scenes, heard, total) {
+// Timing without speech recognition: the words are known, so sentence and comma ends are matched to the real pauses in
+// the voice. Whisper looped on the TTS voice and froze one picture for 10-13 s (2026-12-16).
+function voicePauses(file) {
+  const e = spawnSync('ffmpeg', ['-hide_banner', '-i', file, '-af', 'silencedetect=n=-38dB:d=0.14', '-f', 'null', '-'], { encoding: 'utf8' }).stderr || '';
+  return [...e.matchAll(/silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)].map((m) => [Math.max(0, +m[1]), +m[2]]);
+}
+// how long a word takes to say: consonants and full vowels 1, vowel signs 0.5, half letters less
+const sayLength = (w) => [...w].reduce((a, c) => a + (/[\u0904-\u0939\u0958-\u0961a-z0-9]/i.test(c) ? 1 : /[\u093e-\u094c]/.test(c) ? 0.5 : c === '\u094d' ? -0.4 : 0), 0.4);
+function alignScenes(scenes, pauses, total) {
   const hiWords = scenes.map((x) => x.hi.split(/\s+/).filter(Boolean));
-  const N = hiWords.reduce((a, w) => a + w.length, 0);
-  const starts = [];
-  if (heard.length >= N * 0.6) {
-    // match by spoken-text position (share of characters), not word index: Whisper splits Hindi words differently,
-    // and index matching drifted one scene to 16 s (2026-11-02)
-    const all = hiWords.flat(), tot = all.reduce((a, w) => a + w.length, 0);
-    const hc = []; let c = 0;
-    for (const h of heard) { hc.push(c); c += h.w.length; }
-    let acc = 0, j = 0;
-    for (const w of all) {
-      const target = (acc / tot) * c;
-      while (j < heard.length - 1 && hc[j + 1] <= target) j++;
-      starts.push(heard[j].s); acc += w.length;
+  const all = hiWords.flat(), N = all.length;
+  const lastEnd = pauses.length && pauses[pauses.length - 1][1] > total - 0.15 ? pauses[pauses.length - 1][0] : total - 0.6;
+  const inner = pauses.filter(([a, b]) => a > 0.15 && b < lastEnd);
+  // clock that runs only while the voice speaks
+  const spoken = (x) => inner.reduce((a, [s, e]) => a - Math.max(0, Math.min(x, e) - s), x);
+  const pos = [0]; all.forEach((w) => pos.push(pos[pos.length - 1] + sayLength(w)));
+  const rate = spoken(lastEnd) / pos[N]; // seconds per letter
+  // places in the text where a pause is likely: [word index after it, cost of finding no pause there]
+  const marks = all.map((w, i) => [i + 1, /[।?!.]["'”’]*$/.test(w) ? 1.2 : /[,;:—-]["'”’]*$/.test(w) ? 0.25 : 0]).filter(([i, c]) => c && i < N);
+  const P = [{ w: 0, t: 0, at: 0 }, ...inner.map(([s, e]) => ({ s, t: e, at: spoken(s) })), { w: N, t: lastEnd, at: spoken(lastEnd) }];
+  const M = [[0, 0], ...marks, [N, 0]];
+  const best = M.map(() => P.map(() => ({ c: Infinity }))); best[0][0] = { c: 0 };
+  for (let i = 1; i < M.length; i++) for (let j = 1; j < P.length; j++) {
+    if ((i === M.length - 1) !== (j === P.length - 1)) continue; // text end = voice end
+    let skipped = 0;
+    for (let a = i - 1; a >= 0; a--) { // the nearest earlier mark that has a pause
+      const want = (pos[M[i][0]] - pos[M[a][0]]) * rate;
+      for (let b = 0; b < j; b++) {
+        if (best[a][b].c === Infinity) continue;
+        const lost = P.slice(b + 1, j).reduce((x, q) => x + Math.min(1.5, (q.t - q.s) * 1.5), 0); // long pauses must belong to a mark
+        const d = P[j].at - P[b].at - want, c = best[a][b].c + (d * d) / (want * 0.15 + 0.05) + skipped + lost;
+        if (c < best[i][j].c) best[i][j] = { c, a, b };
+      }
+      skipped += M[a][1];
     }
-  } else {
-    const all = hiWords.flat(), chars = all.reduce((a, w) => a + w.length + 1, 0); let t = 0.05;
-    for (const w of all) { starts.push(t); t += (total - 0.7) * (w.length + 1) / chars; }
   }
-  const lastEnd = heard.length ? heard[heard.length - 1].e : total - 0.6;
+  const pins = []; // [word index, spoken clock, real time when it starts]
+  for (let i = M.length - 1, j = P.length - 1; best[i][j].c < Infinity; { a: i, b: j } = best[i][j]) { pins.unshift([M[i][0], P[j].at]); if (!i) break; }
+  if (pins.length < 2) throw new Error('timing: voice and text do not fit together');
+  const real = (x) => { let y = x; for (const [s, e] of inner) if (y >= s - 1e-6) y += e - s; return y; }; // spoken clock -> video time
+  const starts = all.map((_, i) => {
+    const k = pins.findIndex(([w]) => w > i), [w0, t0] = pins[k - 1], [w1, t1] = pins[k];
+    return real(t0 + (t1 - t0) * (pos[i] - pos[w0]) / (pos[w1] - pos[w0]));
+  });
   let k = 0;
   const out = scenes.map((sc, i) => {
     const s0 = i === 0 ? 0 : starts[k]; k += hiWords[i].length;
-    return { start: s0, roman: sc.roman.split(/\s+/).filter(Boolean), image: sc.image };
+    return { start: s0, roman: sc.roman.split(/\s+/).filter(Boolean), image: sc.image, who: sc.who || [] };
   });
   out.forEach((sc, i) => { sc.end = i < out.length - 1 ? out[i + 1].start : total; });
   // roman words: spread inside the scene's speech span by length
@@ -237,34 +326,59 @@ function alignScenes(scenes, heard, total) {
 }
 
 // ---------- step 3: images (Cloudflare FLUX.2 klein 4B, Apache-2.0) ----------
-async function cfImage(prompt, file) {
+// refs: character portraits sent as FLUX.2 klein reference images, so a person keeps the same face and clothes in
+// every picture (method tested in Forgotten Gathas)
+async function cfImage(prompt, file, refs = [], size = 1024, style = STYLE) {
   const fd = new FormData();
-  fd.append('prompt', `${prompt}. ${STYLE}`); fd.append('width', '1024'); fd.append('height', '1024');
+  fd.append('prompt', `${prompt}. ${style}`); fd.append('width', String(size)); fd.append('height', String(size));
+  refs.forEach((f, k) => fd.append(`input_image_${k}`, new Blob([fs.readFileSync(f)], { type: 'image/png' }), `ref${k}.png`));
   const r = await httpJson(`https://api.cloudflare.com/client/v4/accounts/${ENV.CLOUDFLARE_ACCOUNT_ID}/ai/run/${CF_MODEL}`,
     { method: 'POST', headers: { Authorization: 'Bearer ' + ENV.CLOUDFLARE_API_TOKEN }, body: fd }, 180000);
   const img = r.body?.result?.image;
-  if (!r.ok || !img) throw new Error(`HTTP ${r.status} ${JSON.stringify(r.body?.errors || r.body).slice(0, 200)}`);
+  if (!r.ok || !img) {
+    const msg = JSON.stringify(r.body?.errors || r.body).slice(0, 200);
+    throw Object.assign(new Error(`HTTP ${r.status} ${msg}`), { quota: /4006|daily free allocation/i.test(msg) });
+  }
   fs.writeFileSync(file, Buffer.from(img, 'base64'));
 }
 const softPrompt = (p) => p.replace(/\b(blood\w*|dead|death|die\w*|kill\w*|corpse|body|weapon|gun|knife|naked|nude|suicide|hang\w*|fight\w*|beat\w*|violence|violent|drunk|alcohol)\b/gi, '')
   .replace(/\s{2,}/g, ' ') + ', gentle and family-friendly';
+const cleanPrompt = (p) => p.replace(/,?\s*\b(hyper)?realistic( style)?|photo\w*|cinematic/gi, '').trim();
+// a prompt flagged by the safety filter (code 3030) is softened, then replaced by a calm generic scene
+async function drawImage(label, prompt, file, refs, size, style) {
+  const base = cleanPrompt(prompt); // our doodle style always wins over style words Gemini adds (2026-11-01)
+  const prompts = [base, softPrompt(base), 'a village path under a big tree at sunset, calm and thoughtful mood'];
+  for (let a = 0; ; a++) {
+    try { await cfImage(prompts[Math.min(a, prompts.length - 1)], file, a < 2 ? refs : [], size, style); return; } catch (e) {
+      log(`${label} try ${a + 1}: ${e.message.slice(0, 160)}`);
+      if (a >= 3 || e.quota) throw e; await sleep(4000);
+    }
+  }
+}
 async function stepImages(s) {
-  const rd = runDir(s.runId);
+  const rd = runDir(s.runId), cast = {};
+  for (const [k, c] of (s.gen.characters || []).entries()) {
+    const f = path.join(rd, `char${k}.png`);
+    if (!fs.existsSync(f)) await drawImage(`character ${c.name}`, `one character alone, full length, head to feet, neutral friendly face: ${c.look}`, f, [], 512, PORTRAIT_STYLE);
+    cast[c.name.toLowerCase()] = { ...c, file: f };
+  }
+  const ob = s.gen.object;
+  if (ob?.name && ob?.look) {
+    const f = path.join(rd, 'object.png');
+    if (!fs.existsSync(f)) await drawImage(`object ${ob.name}`, `${ob.name}: ${ob.look}`, f, [], 512, OBJECT_STYLE);
+    cast[ob.name.toLowerCase()] = { ...ob, file: f, thing: true };
+  }
   for (const [i, sc] of s.timeline.entries()) {
     sc.file = path.join(rd, `img${i}.png`);
     if (fs.existsSync(sc.file)) continue;
-    // a prompt flagged by the safety filter (code 3030) is softened, then replaced by a calm generic scene
-    // our doodle style always wins over style words Gemini adds ("realistic style" made FLUX flag scenes, 2026-11-01)
-    const base = sc.image.replace(/,?\s*\b(hyper)?realistic( style)?|photo\w*|cinematic|named \w+/gi, '').trim();
-    const prompts = [base, softPrompt(base), 'a stick-figure person sitting quietly under a tree at sunset, thoughtful mood'];
-    for (let a = 0; ; a++) {
-      try { await cfImage(prompts[Math.min(a, prompts.length - 1)], sc.file); break; } catch (e) {
-        log(`image ${i} try ${a + 1}: ${e.message.slice(0, 160)}`);
-        if (a >= 3) throw e; await sleep(4000);
-      }
-    }
+    const who = (sc.who || []).map((n) => cast[String(n).toLowerCase()]).filter(Boolean).slice(0, 3);
+    // the model does not know names: say which reference picture each one is, and how they look
+    const cards = who.map((c, k) => `${c.thing ? `the ${c.name} is the object` : `${c.name} is the character`} in reference image ${k + 1} (${c.look})`).join('; ');
+    const people = who.some((c) => !c.thing);
+    const prompt = who.length ? `${sc.image}. ${cards}. Take only the looks from the reference images; draw a new pose, a new camera angle and the place described here` : sc.image;
+    await drawImage(`image ${i}`, prompt, sc.file, who.map((c) => c.file), 1024, people ? STYLE : THING_STYLE);
   }
-  log(`images OK: ${s.timeline.length}`);
+  log(`images OK: ${s.timeline.length} + ${Object.keys(cast).length} characters`);
 }
 
 // ---------- step 4: render (FFmpeg) ----------
@@ -404,7 +518,7 @@ Dialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,${line(h.line1)}\\N${line(h.line2)}
 const caption = (g) => `${g.title}\n\n${g.caption}\n\n${[...new Set([...(g.hashtags || []), ...(ENV.FIXED_HASHTAGS || '').split(/\s+/)].filter((h) => /^#\S+$/.test(h)))].join(' ')}`;
 // Publishing code and its safeguards come from the Infax pipeline (tested there 2026-10-27..31).
 const GRAPH = 'https://graph.facebook.com/v26.0';
-const IG_MAX = 44.5; // Instagram API reels fail above ~45 s (Infax lesson); Instagram is off for this page
+const IG_MAX = 89; // 2026-12-16: a 60 s reel was accepted and a 44 s one refused: the old "45 s limit" was Instagram failing at random
 const FB_MAX = 88; // Facebook Reels API takes 3-90 s; the story is never cut, only retold tighter
 function need(...keys) { const m = keys.filter((k) => !ENV[k]); if (m.length) throw new Error('Missing setting: ' + m.join(', ')); }
 // last check before anything goes public: never post a broken reel
@@ -453,7 +567,7 @@ async function publishFacebook(s) {
   log(th.ok ? 'facebook thumbnail set' : 'facebook thumbnail failed: ' + JSON.stringify(th.body).slice(0, 160));
   return link ? (link.startsWith('http') ? link : 'https://www.facebook.com' + link) : `https://www.facebook.com/reel/${videoId}`;
 }
-// Instagram version: the API fails above ~44.5 s, but the story must stay whole: first speed up (max 1.15×, pitch
+// Instagram version, only for reels over IG_MAX: the story must stay whole: first speed up (max 1.15×, pitch
 // kept); if that is not enough, drop the longest middle scenes (never scene 1 or the last two: twist + lesson).
 function makeInstagramVersion(s) {
   const total = s.videoDur;
@@ -486,14 +600,14 @@ function makeInstagramVersion(s) {
   if (d > IG_MAX) throw new Error(`instagram version still ${d.toFixed(1)} s`);
   return out;
 }
-async function instagramOnce(s, file) {
+async function instagramOnce(s, file, checkOnly = false) {
   const tok = ENV.FB_PAGE_ACCESS_TOKEN, ig = ENV.IG_USER_ID;
   // cover = the thumbnail card the reel opens on (frame at 0.2 s)
   const c = await httpJson(`${GRAPH}/${ig}/media`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ media_type: 'REELS', upload_type: 'resumable', caption: caption(s.gen).slice(0, 2200), share_to_feed: true, thumb_offset: 200, access_token: tok }) }, 60000);
   if (!c.ok || !c.body.id) throw new Error('IG container failed: ' + JSON.stringify(c.body).slice(0, 300));
   const id = c.body.id;
-  const up = await httpJson(`https://rupload.facebook.com/ig-api-upload/v26.0/${id}`, { method: 'POST', body: fs.readFileSync(file),
+  const up = await httpJson(c.body.uri || `https://rupload.facebook.com/ig-api-upload/v27.0/${id}`, { method: 'POST', body: fs.readFileSync(file),
     headers: { Authorization: 'OAuth ' + tok, offset: '0', file_size: String(fs.statSync(file).size) } }, 600000);
   if (!up.ok || !up.body.success) throw new Error('IG upload failed: ' + JSON.stringify(up.body).slice(0, 300));
   let st = '';
@@ -503,6 +617,7 @@ async function instagramOnce(s, file) {
     if (st === 'ERROR' || st === 'EXPIRED') throw new Error('IG processing ' + st);
   }
   if (st !== 'FINISHED') throw new Error('IG processing did not finish in 10 min');
+  if (checkOnly) return 'accepted';
   const pub = await httpJson(`${GRAPH}/${ig}/media_publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ creation_id: id, access_token: tok }) }, 120000);
   if (!pub.ok || !pub.body.id) throw Object.assign(new Error('IG publish failed: ' + JSON.stringify(pub.body).slice(0, 300)), { maybePosted: true });
@@ -512,11 +627,11 @@ async function instagramOnce(s, file) {
 async function publishInstagram(s) {
   need('FB_PAGE_ACCESS_TOKEN', 'IG_USER_ID');
   const file = makeInstagramVersion(s);
-  // IG's upload server fails at random: up to 4 tries with a fresh container, never after a publish call
+  // IG's upload server fails at random: up to 10 tries with a fresh container, never after a publish call
   for (let a = 1; ; a++) {
     try { return await instagramOnce(s, file); } catch (e) {
-      if (a >= 4 || e.maybePosted || !/IG (container|upload|processing)/.test(e.message)) throw e;
-      log(`instagram try ${a} failed (${e.message.slice(0, 90)}), retry in ${a * 45} s`); await sleep(a * 45000);
+      if (a >= 10 || e.maybePosted || !/IG (container|upload|processing)/.test(e.message)) throw e;
+      log(`instagram try ${a} failed (${e.message.slice(0, 90)}), retry in 30 s`); await sleep(30000);
     }
   }
 }
@@ -625,7 +740,11 @@ async function stock() {
   let have = (await stockItems(fid)).length;
   log(`stock: ${have}/${target} reels in Drive`);
   for (let made = 0; have < target && made < perRun; made++) {
-    const s = await make(); // throws (nothing stored) when Charon is unavailable
+    let s;
+    try { s = await make(); } catch (e) { // throws (nothing stored) when Charon is unavailable
+      if (!e.quota) throw e;
+      log('stock: Cloudflare free pictures for today are used up, the next run goes on'); return;
+    }
     preflight(s);
     const p = { runId: s.runId };
     await drive.upload(s.output, path.basename(s.output), fid, 'video/mp4', p);
@@ -656,15 +775,22 @@ async function publishFromStock() {
   const [cmd, arg] = process.argv.slice(2);
   try {
     if (cmd === 'stock') await stock();
+    else if (cmd === 'story') { // only the story and its scenes, to read before spending picture quota; go on with "resume"
+      for (const d of Object.values(DIR)) fs.mkdirSync(d, { recursive: true });
+      const s = { runId: istStamp().id, date: istStamp().date }; RUN = s.runId; fs.mkdirSync(runDir(s.runId), { recursive: true });
+      await stepScript(s, arg); saveState(s); console.log(s.runId);
+    }
     else if (cmd === 'publish') await publishFromStock();
     else if (cmd === 'make') { const s = await make(arg); console.log(JSON.stringify({ runId: s.runId, output: s.output })); }
     else if (cmd === 'resume') { // finish a failed run from its images (script + voice kept)
-      RUN = arg; const s = loadState(arg); await stepImages(s); saveState(s); stepRender(s); saveState(s);
+      RUN = arg; const s = loadState(arg); if (!s.timeline) { await stepVoice(s); saveState(s); } await stepImages(s); saveState(s); stepRender(s); saveState(s);
       fs.appendFileSync(path.join(DIR.logs, 'used-topics.txt'), s.gen.topic + '\n', 'utf8');
       fs.writeFileSync(path.join(DIR.output, `ZKS_${s.runId}.txt`), caption(s.gen), 'utf8');
       console.log(JSON.stringify({ runId: s.runId, output: s.output }));
     } else if (cmd === 'igtest') { // build only the Instagram copy of a rendered run (no upload)
       RUN = arg; const s = loadState(arg); console.log(makeInstagramVersion(s));
+    } else if (cmd === 'igcheck') { // does Instagram accept the full-length reel? uploads and processes it, never publishes
+      RUN = arg; const s = loadState(arg); console.log(`instagram, ${dur(s.output).toFixed(1)} s: ` + await instagramOnce(s, s.output, true));
     } else if (cmd === 'igpost') { // publish one rendered run to Instagram only (first real-path test)
       RUN = arg; const s = loadState(arg); preflight(s); console.log('instagram: ' + await publishInstagram(s));
     } else if (cmd === 'yttest') { // private test upload of a rendered run
