@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'publish = post oldest stock reel, stock = fill Drive stock, fresh = make + post now'
+        description: 'auto = whatever is due now (same as the schedule), publish = post oldest stock reel, stock = fill Drive stock, fresh = make + post now'
         type: choice
-        options: [publish, stock, fresh]
+        options: [auto, publish, stock, fresh]
         default: stock
       dry_run:
         description: 'Dry run: make the reel but do not post'
@@ -48,7 +48,7 @@ jobs:
       - id: due
         env:
           ASKED: ${{ inputs.mode }}
-        run: if [ "${{ github.event_name }}" = "schedule" ]; then node scripts/due.js; else echo "mode=$ASKED"; fi | tee -a "$GITHUB_OUTPUT"
+        run: if [ "${{ github.event_name }}" = "schedule" ] || [ "$ASKED" = "auto" ]; then node scripts/due.js; else echo "mode=$ASKED"; fi | tee -a "$GITHUB_OUTPUT"
 
   reel:
     needs: plan
