@@ -142,7 +142,7 @@ jobs:
           rm -f .env
           git config user.name "zks-reel-bot"
           git config user.email "zks-reel-bot@users.noreply.github.com"
-          for f in logs/used-topics.txt logs/posts.csv logs/last-slot.txt logs/last-stock.txt; do [ -f "$f" ] && git add "$f"; done
+          for f in logs/used-topics.txt logs/posts.csv logs/last-slot.txt logs/last-stock.txt logs/research.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -q -m "reel state ${{ github.run_number }}" && git pull -q --rebase && git push -q)
 
       # runs failed silently for 9 days in December 2026: the first failure opens one issue assigned to the owner

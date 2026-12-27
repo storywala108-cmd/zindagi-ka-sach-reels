@@ -106,13 +106,14 @@ const STORY_KINDS = [
   'a trader, shopkeeper or employee cheats in a tiny way every day, and that tiny thing itself exposes them',
   'someone gets a wish, a shortcut or easy money, and must decide what it is really worth',
 ];
-function storyPrompt(topic, words) {
+const research = require('./research.js'); // what people watch and search now (2026-12-27)
+function storyPrompt(topic, words, live) {
   const used = readList('logs/used-topics.txt'), avoid = readList('avoid-topics.txt');
   // story kinds rotate, so the page is not "arrogant rich man gets punished" every day
   const kind = STORY_KINDS[used.length % STORY_KINDS.length];
   return `You are a village elder in North India, famous for stories that nobody can walk away from. Write ONE original story in spoken Hindi for a 60-80 second video.
 ${topic ? `Story idea from the owner: "${topic}"` : `Kind of story this time: ${kind}`}
-
+${topic ? '' : research.forStory(live)}
 What makes people watch to the end:
 1. The first sentence puts a named person in a concrete, odd or painful event. No introduction, no "वह बहुत ईमानदार था": show it by what they do.
 2. Every event is the CAUSE of the next one. If a step could be taken out, the story is wrong.
@@ -180,7 +181,8 @@ async function geminiJson(label, prompt, schema, check) {
 }
 const wordCount = (x) => String(x).split(/\s+/).filter(Boolean).length;
 async function stepScript(s, topic, shorter = 0) {
-  const st = await geminiJson('story', storyPrompt(topic, shorter ? `at most ${165 - shorter * 20}` : '145-185'), STORY_SCHEMA, (g) => {
+  const live = topic ? null : await research.fresh(ENV, log, DIR.logs);
+  const st = await geminiJson('story', storyPrompt(topic, shorter ? `at most ${165 - shorter * 20}` : '145-185', live), STORY_SCHEMA, (g) => {
     if (!g.story || wordCount(g.story) < 90) throw new Error(`story too short (${wordCount(g.story || '')} words)`);
   });
   s.story = st.g; s.storyModel = st.m;
@@ -658,9 +660,9 @@ function ytTags(list) {
 }
 async function publishYouTube(s) {
   const tok = await youtubeToken();
-  const g = s.gen, tags = ytTags(g.hashtags);
+  const g = s.gen, seo = g.yt || {}, tags = ytTags(seo.tags?.length ? seo.tags : g.hashtags);
   const meta = {
-    snippet: { title: g.title.replace(/[<>]/g, '').slice(0, 100), description: `${g.caption}\n\n${(g.hashtags || []).join(' ')} #Shorts`.replace(/[<>]/g, '').slice(0, 4900),
+    snippet: { title: (seo.title || g.title).replace(/[<>]/g, '').slice(0, 100), description: (seo.description ? `${seo.description}\n\n${seo.hashtags.slice(0, 5).join(' ')}` : `${g.caption}\n\n${(g.hashtags || []).join(' ')} #Shorts`).replace(/[<>]/g, '').slice(0, 4900),
       tags, categoryId: ENV.YT_CATEGORY || '22', defaultLanguage: 'hi', defaultAudioLanguage: 'hi' },
     status: { privacyStatus: ENV.YT_PRIVACY || 'private', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
   };
@@ -681,10 +683,21 @@ async function publishYouTube(s) {
 }
 // YT_HOURS: IST hours whose run also goes to YouTube, or "all" (my choice 2026-11-02: both daily reels)
 const ytSlot = () => /^all$/i.test(ENV.YT_HOURS || '') || (ENV.YT_HOURS || '18').split(',').map(Number).includes(new Date(Date.now() + 5.5 * 3600e3).getUTCHours());
+// search texts are made on the day of posting, so reels that waited in the stock get today's ones too;
+// without them the reel goes out with the texts it already has
+async function addSeo(s) {
+  if (s.gen.yt || s.posted.fb) return;
+  try {
+    s.gen.yt = await research.seo(ENV, log, s.gen, s.story?.story || s.gen.scenes.map((x) => x.hi).join(' '), research.saved(DIR.logs));
+    s.gen.hashtags = s.gen.yt.hashtags.filter((h) => !/^#shorts$/i.test(h));
+    research.keepSeo(DIR.logs, s.gen.yt);
+  } catch (e) { log('seo: ' + e.message.slice(0, 160)); }
+}
 async function stepPost(s) {
   const secs = preflight(s);
   if (!/^true$/i.test(ENV.POST_ENABLED || '')) { log('POST_ENABLED is not true → not posted (dry run)'); s.posted = { fb: 'dry-run' }; return; }
   s.posted = s.posted || {};
+  await addSeo(s);
   if (!s.posted.fb) {
     const served = () => { if (process.env.SLOT) fs.writeFileSync(path.join(DIR.logs, 'last-slot.txt'), process.env.SLOT + '\n', 'utf8'); }; // for due.js
     try { s.posted.fb = await publishFacebook(s); } catch (e) { if (e.maybePosted) served(); throw e; } // perhaps public: no second try
@@ -744,6 +757,7 @@ async function stock() {
   const fid = await drive.folder(STOCK_FOLDER);
   const target = parseInt(ENV.STOCK_TARGET || '5', 10), perRun = parseInt(ENV.STOCK_PER_RUN || '3', 10);
   fs.writeFileSync(path.join(DIR.logs, 'last-stock.txt'), new Date().toISOString() + '\n', 'utf8'); // due.js waits 4 hours from here
+  await research.fresh(ENV, log, DIR.logs); // twice a day, also when the stock is full
   let have = (await stockItems(fid)).length;
   log(`stock: ${have}/${target} reels in Drive`);
   for (let made = 0; have < target && made < perRun; made++) {
@@ -787,6 +801,7 @@ async function publishFromStock() {
       const s = { runId: istStamp().id, date: istStamp().date }; RUN = s.runId; fs.mkdirSync(runDir(s.runId), { recursive: true });
       await stepScript(s, arg); saveState(s); console.log(s.runId);
     }
+    else if (cmd === 'research') { RUN = 'research'; fs.mkdirSync(DIR.logs, { recursive: true }); await research.run(ENV, log, DIR.logs); }
     else if (cmd === 'publish') await publishFromStock();
     else if (cmd === 'make') { const s = await make(arg); console.log(JSON.stringify({ runId: s.runId, output: s.output })); }
     else if (cmd === 'resume') { // finish a failed run from its images (script + voice kept)
