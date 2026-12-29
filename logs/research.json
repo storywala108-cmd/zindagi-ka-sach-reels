@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T02:19:25.427Z",
+ "at": "2026-12-29T23:26:27.137Z",
  "page": "Zindagi Ka Sach",
  "sources": [
   {
@@ -11,8 +11,8 @@
   {
    "name": "YouTube Shorts search",
    "ok": true,
-   "count": 31,
-   "note": "\"गाँव की कहानी शिक्षाप्रद\", last 30 days"
+   "count": 40,
+   "note": "\"emotional story hindi\", last 30 days"
   },
   {
    "name": "YouTube competitors",
@@ -29,7 +29,7 @@
   {
    "name": "Instagram top posts",
    "ok": true,
-   "count": 136,
+   "count": 139,
    "note": "#hindikahani #moralstories #hindistory #motivationalstory #lifelessons"
   },
   {
@@ -41,72 +41,107 @@
  ],
  "topics": [
   {
-   "topic": "गरीब की ईमानदारी और मेहनत से मिली सफलता",
-   "niche": "effort",
+   "topic": "घमंड और लालच का बुरा परिणाम",
+   "niche": "pride",
+   "fit": 86,
+   "keyword": "नैतिक कहानी",
+   "angle": "दूसरों को नीचा दिखाने वाले और लालची लोगों का सच एक दिन सामने आ ही जाता है।",
+   "platforms": [
+    "YouTube Shorts",
+    "Our Facebook page"
+   ],
+   "evidence": [
+    "YouTube Shorts: एक झूठी बात ने बर्बाद कर दिए दो परिवार 😱 | कानों में गया जहर कभी नहीं निकलता |  (1346878 views, 28.9x the normal of MotivationalBaba02)",
+    "Our Facebook page: Jab jhoothi ameeri ki hawa nikal gayi! 💀 (265 views, best of our own)"
+   ],
+   "score": 73
+  },
+  {
+   "topic": "माता-पिता के प्रति बच्चों का सम्मान और त्याग",
+   "niche": "family",
    "fit": 95,
-   "keyword": "गरीब कहानी, मेहनत",
-   "angle": "लोग देखना चाहते हैं कि कैसे एक साधारण इंसान अपनी मेहनत से अपनी किस्मत बदलता है।",
+   "keyword": "माता पिता का प्यार",
+   "angle": "जब बच्चे माता-पिता के संघर्ष और त्याग को समझते हैं तो दिल पिघल जाता है।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory (3447624 views, 249.6x the normal of Ah anowar 08)"
+    "YouTube Shorts: पापा की डाँट भी किस्मत वालों को मिलती है 😢 | पिता का प्यार |  Heart Touching St (1294279 views, 457.2x the normal of Kahani Drama Point)",
+    "YouTube Shorts: Why Was Mom Beating Her Younger Son? 😳 | Emotional Story #ytshorts #emotional # (6789238 views in 29 days)"
    ],
-   "score": 54
+   "score": 59
   },
   {
-   "topic": "माता-पिता का त्याग और बच्चों का एहसास",
+   "topic": "गरीब की मेहनत और हुनर का सम्मान",
+   "niche": "effort",
+   "fit": 90,
+   "keyword": "गरीब लड़की का हुनर",
+   "angle": "गरीब और हुनरमंद लोगों की काबिलियत जब दुनिया के सामने आती है तो सब हैरान रह जाते हैं।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: 😱\"गरीब लड़की के हुनर ने बदल दी अमीर लड़की की किस्मत😯\"#FashionCompetition #Tail (7581977 views, 230x the normal of Emotional Kahaniya )",
+    "YouTube Shorts: कबाड़ वैन बनी आलीशान घर! 😱❤️ #VanMakeover #DreamHome #MotivationalStory #YouTub (1041431 views, 31.6x the normal of Emotional Kahaniya )"
+   ],
+   "score": 59
+  },
+  {
+   "topic": "ईमानदारी और इंसानियत की सच्ची परीक्षा",
+   "niche": "honesty",
+   "fit": 88,
+   "keyword": "सच्ची सीख कहानी",
+   "angle": "मुश्किल समय में भी ईमानदारी का साथ न छोड़ने वाले लोग हमेशा जीतते हैं।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory (3449245 views, 229.2x the normal of Ah anowar 08)",
+    "YouTube Shorts: गरीबों की मौत का पाप राजा को नहीं, बल्कि गांव वालों को लगा! 😱 | सच्ची सीख देने  (4484863 views, 96.1x the normal of MotivationalBaba02)"
+   ],
+   "score": 59
+  },
+  {
+   "topic": "बचपन की यादें और पुरानी जीवनशैली",
+   "niche": "effort",
+   "fit": 85,
+   "keyword": "90s की कहानी",
+   "angle": "पुराने दिनों की सादगी और बचपन की यादें दर्शकों को भावुक कर देती हैं।",
+   "platforms": [
+    "YouTube Shorts"
+   ],
+   "evidence": [
+    "YouTube Shorts: 🌧️ बारिश के बाद मछली पकड़ने निकले 3 दोस्त! 🐟😂 | 90s का बचपन ❤️ | Hindi Story  (2402406 views, 40.5x the normal of SM Kahani World)",
+    "YouTube Shorts: Gaon Ka Pehla Pakka Ghar 90s Ki Emotional Hindi Nostalgia Story|| #90s #nostalgi (3345926 views in 7 days)"
+   ],
+   "score": 59
+  },
+  {
+   "topic": "भाई-बहन और परिवार का अटूट बंधन",
    "niche": "family",
    "fit": 92,
-   "keyword": "माँ बाप, इमोशनल",
-   "angle": "परिवार के आपसी रिश्तों और बलिदान की कहानियाँ दर्शकों को भावुक कर देती हैं।",
+   "keyword": "भाई बहन का प्यार",
+   "angle": "मुसीबत के समय परिवार के लोग ही सबसे बड़ी ढाल बनते हैं।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: पापा की डाँट भी किस्मत वालों को मिलती है 😢 | पिता का प्यार |  Heart Touching St (969207 views, 347.8x the normal of Kahani Drama Point)"
+    "YouTube Shorts: सब भागे, पर भाइयों ने रस्सी नहीं छोड़ी | भाई का भरोसा | Emotional Story in Hindi (4793036 views in 2 days)",
+    "YouTube Shorts: जिस बहन से रोज लड़ता था, उसकी विदाई पर फूट-फूटकर रोया भाई 💔 | Bhai Behan Ka Pya (8370681 views in 21 days)"
    ],
-   "score": 54
+   "score": 55
   },
   {
-   "topic": "अहंकार और लालच का बुरा अंत",
-   "niche": "pride",
-   "fit": 88,
-   "keyword": "घमंड, सबक",
-   "angle": "अमीर या घमंडी लोगों का सबक सीखना दर्शकों को न्याय का संतोष देता है।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: राजा की असली पहचान का ऐसा रहस्य, जिसे जानकर पूरा दरबार हैरान रह गया! 😱👑 | Hind (5988903 views, 133.2x the normal of MotivationalBaba02)"
-   ],
-   "score": 54
-  },
-  {
-   "topic": "छोटी सी मदद और इंसानियत का बड़ा असर",
-   "niche": "kindness",
-   "fit": 85,
-   "keyword": "इंसानियत, मदद",
-   "angle": "एक छोटी सी दयालुता कैसे किसी की पूरी जिंदगी बदल देती है, यह देखना प्रेरणादायक होता है।",
-   "platforms": [
-    "YouTube Shorts"
-   ],
-   "evidence": [
-    "YouTube Shorts: क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory (3447624 views, 249.6x the normal of Ah anowar 08)"
-   ],
-   "score": 54
-  },
-  {
-   "topic": "चतुराई से गरीब को मिला न्याय",
+   "topic": "बुद्धिमानी से मिलने वाला सच्चा न्याय",
    "niche": "justice",
-   "fit": 82,
-   "keyword": "न्याय, चतुराई",
-   "angle": "जब कोई कमजोर अपनी बुद्धि से शक्तिशाली को हराता है, तो दर्शक इसे खूब पसंद करते हैं।",
+   "fit": 89,
+   "keyword": "न्याय की कहानी",
+   "angle": "साधारण इंसान अपनी सूझबूझ से बड़े से बड़े अन्याय को हरा देता है।",
    "platforms": [
     "YouTube Shorts"
    ],
    "evidence": [
-    "YouTube Shorts: भिखारी का अपमान और किस्मत का इंसाफ#MoralStory #HindiKahani #InspirationalStory # (1051067 views, 76.1x the normal of Ah anowar 08)"
+    "YouTube Shorts: राजा की असली पहचान का ऐसा रहस्य, जिसे जानकर पूरा दरबार हैरान रह गया! 😱👑 | Hind (6024495 views, 129.1x the normal of MotivationalBaba02)"
    ],
    "score": 54
   }
@@ -121,430 +156,530 @@
     "हिंदी कहानी अच्छी अच्छी",
     "हिंदी कहानी दिखाइए",
     "हिंदी कहानी न्यू",
-    "हिंदी कहानी स्टोरी",
+    "हिंदी कहानी सास बहू की",
     "हिंदी कहानी जादू"
    ],
    "google": [
     "हिंदी कहानी",
-    "हिंदी कहानी मजेदार",
     "हिंदी कहानी के उद्भव और विकास पर प्रकाश डालिए",
     "हिंदी कहानी का उद्भव और विकास",
     "हिंदी कहानी मजेदार pdf",
     "हिंदी कहानी सुनाओ",
     "हिंदी कहानी एवं हिंदी उपन्यास का उद्भव और विकास",
-    "हिंदी कहानी pdf"
+    "हिंदी कहानी pdf",
+    "हिंदी कहानी मजेदार कॉमेडी"
    ]
   },
   {
    "seed": "moral story in hindi",
    "youtube": [
-    "moral story in hindi",
     "moral story in hindi cartoon",
     "moral story in hindi new",
     "moral story in hindi short",
     "moral story in hindi written",
     "moral story in hindi and english",
     "moral story in hindi shorts",
-    "moral story in hindi diwali"
+    "moral story in hindi diwali",
+    "moral story in hindi"
    ],
    "google": [
     "moral story in hindi",
     "moral story in hindi for kids",
-    "moral story in hindi for school assembly",
+    "moral story in hindi with picture",
     "moral story in hindi short",
+    "moral story in hindi for students",
     "moral story in hindi video",
     "moral story in hindi with title",
-    "moral story in hindi for students",
-    "moral story in hindi new"
+    "moral story in hindi pdf"
    ]
   },
   {
-   "seed": "गरीब कहानी, मेहनत",
+   "seed": "नैतिक कहानी",
    "youtube": [
-    "गरीब कहानी गरीब कहानी",
-    "गरीबों वाली कहानी"
-   ],
-   "google": []
-  },
-  {
-   "seed": "माँ बाप, इमोशनल",
-   "youtube": [
-    "maa baap emotional status",
-    "maa baap emotional song",
-    "maa baap emotional bayan",
-    "maa baap emotional video",
-    "maa baap emotional naat",
-    "maa baap emotional",
-    "maa baap emotional bayan tariq jameel",
-    "maa baap emotional short video"
+    "नैतिक कहानी",
+    "नैतिक कहानी कार्टून",
+    "नैतिक कहानी इन हिंदी",
+    "कहानी नैतिक शिक्षा",
+    "moral कहानी",
+    "naitik kahani hindi",
+    "naitik kahani cartoon",
+    "naitik kahani hindi mein"
    ],
    "google": [
-    "maa baap emotional shayari in hindi",
-    "maa baap emotional shayari in urdu",
-    "maa baap emotional shayari in urdu english",
-    "emotional shayari maa baap",
-    "maa baap emotional shayari in hindi text",
-    "maa baap emotional quotes",
-    "maa baap emotional quotes in hindi",
-    "maa baap emotional image"
+    "नैतिक कहानी",
+    "नैतिक कहानी इन हिंदी",
+    "नैतिक कहानी बच्चों के लिए",
+    "नैतिक कहानी in english",
+    "नैतिक कहानी छोटी",
+    "नैतिक कहानी वीडियो",
+    "नैतिक कहानी क्या है",
+    "नैतिक कहानी संक्षिप्त"
    ]
   },
   {
-   "seed": "घमंड, सबक",
+   "seed": "माता पिता का प्यार",
    "youtube": [
-    "घमंड का सबक क्राइम पेट्रोल",
-    "घमंड का सबक crime patrol",
-    "घमंड",
-    "घमंड मत करना"
+    "माता पिता का प्यार"
    ],
    "google": [
-    "घमंड सबका टूटता है",
-    "गुरूर और घमंड सबका तोड़ेंगे"
+    "माता पिता का प्यार शायरी",
+    "माता पिता का प्यार",
+    "माता पिता का प्यार बिना शर्त नहीं होता"
    ]
   },
   {
-   "seed": "इंसानियत, मदद",
+   "seed": "सच्ची सीख कहानी",
    "youtube": [
-    "insaniyat madad karta hai",
-    "insaniyat madad foundation",
-    "insaniyat madad karne wala",
-    "insaniyat madad karne aa gaya",
-    "इंसानियत इंसानियत",
-    "इंसानियत"
+    "सच्चा कहानी"
    ],
    "google": [
-    "इंसानियत मदद फाउंडेशन",
-    "इंसानियत दूसरों की मदद करना",
-    "insaniyat madad foundation"
+    "सच्ची सीख कहानी"
+   ]
+  },
+  {
+   "seed": "90s की कहानी",
+   "youtube": [
+    "90s की कहानी",
+    "90s कहानी",
+    "90 की कहानी",
+    "90 के दशक की कहानी",
+    "90 ke dashak ki kahaniyan"
+   ],
+   "google": [
+    "90s की कहानी"
    ]
   }
  ],
  "hashtags": [
   {
-   "tag": "#HindiKahani",
-   "posts": 227,
-   "viewsPerHour": 597142
-  },
-  {
    "tag": "#shorts",
-   "posts": 198,
-   "viewsPerHour": 581431
+   "posts": 210,
+   "viewsPerHour": 867741
   },
   {
    "tag": "#EmotionalStory",
-   "posts": 180,
-   "viewsPerHour": 581398
+   "posts": 195,
+   "viewsPerHour": 833900
+  },
+  {
+   "tag": "#HindiKahani",
+   "posts": 232,
+   "viewsPerHour": 674286
   },
   {
    "tag": "#HindiStory",
-   "posts": 69,
-   "viewsPerHour": 337780
+   "posts": 75,
+   "viewsPerHour": 493481
+  },
+  {
+   "tag": "#YouTubeShorts",
+   "posts": 104,
+   "viewsPerHour": 268026
   },
   {
    "tag": "#SadStory",
    "posts": 12,
-   "viewsPerHour": 319610
+   "viewsPerHour": 264243
+  },
+  {
+   "tag": "#HeartTouchingStory",
+   "posts": 79,
+   "viewsPerHour": 260166
+  },
+  {
+   "tag": "#ViralShorts",
+   "posts": 86,
+   "viewsPerHour": 249962
   },
   {
    "tag": "#animation",
-   "posts": 33,
-   "viewsPerHour": 290868
+   "posts": 36,
+   "viewsPerHour": 249640
+  },
+  {
+   "tag": "#MoralStory",
+   "posts": 94,
+   "viewsPerHour": 187129
   },
   {
    "tag": "#MotivationalStory",
    "posts": 99,
-   "viewsPerHour": 179261
+   "viewsPerHour": 170358
   },
   {
-   "tag": "#Dosti",
-   "posts": 5,
-   "viewsPerHour": 154942
+   "tag": "#HindiStories",
+   "posts": 63,
+   "viewsPerHour": 145069
   },
   {
    "tag": "#CartoonStory",
    "posts": 8,
-   "viewsPerHour": 144086
+   "viewsPerHour": 139849
   },
   {
-   "tag": "#HindiStories",
-   "posts": 62,
-   "viewsPerHour": 127111
+   "tag": "#ytshorts",
+   "posts": 36,
+   "viewsPerHour": 132898
   },
   {
-   "tag": "#ViralShorts",
-   "posts": 85,
-   "viewsPerHour": 123567
+   "tag": "#VillageLife",
+   "posts": 20,
+   "viewsPerHour": 132115
   },
   {
-   "tag": "#MoralStory",
-   "posts": 91,
-   "viewsPerHour": 117353
+   "tag": "#Dosti",
+   "posts": 5,
+   "viewsPerHour": 121484
   },
   {
-   "tag": "#YouTubeShorts",
-   "posts": 100,
-   "viewsPerHour": 105466
+   "tag": "#FamilyDrama",
+   "posts": 49,
+   "viewsPerHour": 119318
   },
   {
-   "tag": "#HeartTouchingStory",
-   "posts": 73,
-   "viewsPerHour": 93215
-  },
-  {
-   "tag": "#HeartTouching",
-   "posts": 7,
-   "viewsPerHour": 80794
-  },
-  {
-   "tag": "#RichVsPoor",
-   "posts": 44,
-   "viewsPerHour": 77860
+   "tag": "#InspirationalStory",
+   "posts": 24,
+   "viewsPerHour": 117355
   },
   {
    "tag": "#HindiShorts",
-   "posts": 60,
-   "viewsPerHour": 77273
+   "posts": 62,
+   "viewsPerHour": 105373
   },
   {
-   "tag": "#ShortDrama",
-   "posts": 40,
-   "viewsPerHour": 76966
+   "tag": "#FamilyStory",
+   "posts": 36,
+   "viewsPerHour": 104046
   },
   {
-   "tag": "#RealOwnerStory",
-   "posts": 40,
-   "viewsPerHour": 76966
-  },
-  {
-   "tag": "#MoralStori",
-   "posts": 40,
-   "viewsPerHour": 76966
+   "tag": "#emotional",
+   "posts": 7,
+   "viewsPerHour": 97799
   },
   {
    "tag": "#Maa",
    "posts": 10,
-   "viewsPerHour": 74165
-  },
-  {
-   "tag": "#ytshorts",
-   "posts": 31,
-   "viewsPerHour": 68119
-  },
-  {
-   "tag": "#AnimatedStory",
-   "posts": 20,
-   "viewsPerHour": 61790
+   "viewsPerHour": 93211
   },
   {
    "tag": "#HindiMoralStory",
-   "posts": 36,
-   "viewsPerHour": 61387
+   "posts": 38,
+   "viewsPerHour": 92336
   },
   {
-   "tag": "#FamilyStory",
-   "posts": 33,
-   "viewsPerHour": 60363
+   "tag": "#AnimatedStory",
+   "posts": 22,
+   "viewsPerHour": 82613
+  },
+  {
+   "tag": "#AIStory",
+   "posts": 25,
+   "viewsPerHour": 80220
   }
  ],
  "viral": [
   {
-   "title": "“गरीब दर्जिन ने कर दिया कमाल! 😱” #ButterflyDress #FashionDrama #designergown #ViralShorts #ytshorts",
-   "channel": "Emotional Kahaniya ",
-   "url": "https://youtu.be/HPOsokeSj9g",
-   "views": 10861136,
-   "perHour": 13503,
-   "times": 329.5,
-   "hours": 804,
-   "short": true
-  },
-  {
    "title": "पापा की डाँट भी किस्मत वालों को मिलती है 😢 | पिता का प्यार |  Heart Touching Story | #shorts",
    "channel": "Kahani Drama Point",
    "url": "https://youtu.be/jvRcw5pQDAg",
-   "views": 969207,
-   "perHour": 15969,
-   "times": 347.8,
-   "hours": 61,
+   "views": 1294279,
+   "perHour": 15820,
+   "times": 457.2,
+   "hours": 82,
    "short": true
   },
   {
-   "title": "क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory",
-   "channel": "Ah anowar 08",
-   "url": "https://youtu.be/kLXyi7ARwrs",
-   "views": 3447624,
-   "perHour": 12372,
-   "times": 249.6,
-   "hours": 279,
+   "title": "“गरीब दर्जिन ने कर दिया कमाल! 😱” #ButterflyDress #FashionDrama #designergown #ViralShorts #ytshorts",
+   "channel": "Emotional Kahaniya ",
+   "url": "https://youtu.be/HPOsokeSj9g",
+   "views": 10862695,
+   "perHour": 13160,
+   "times": 329.5,
+   "hours": 825,
    "short": true
   },
   {
    "title": "😱\"गरीब लड़की के हुनर ने बदल दी अमीर लड़की की किस्मत😯\"#FashionCompetition #TailorStory  #viralshorts",
    "channel": "Emotional Kahaniya ",
    "url": "https://youtu.be/TkE136zD_uU",
-   "views": 7571808,
-   "perHour": 8869,
-   "times": 229.7,
-   "hours": 854,
+   "views": 7581977,
+   "perHour": 8667,
+   "times": 230,
+   "hours": 875,
+   "short": true
+  },
+  {
+   "title": "क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory",
+   "channel": "Ah anowar 08",
+   "url": "https://youtu.be/kLXyi7ARwrs",
+   "views": 3449245,
+   "perHour": 11506,
+   "times": 229.2,
+   "hours": 300,
    "short": true
   },
   {
    "title": "Tailor Ne Bridal Lehenga Kharab Kiya 😭 | Hindi Story #drama",
    "channel": "Seyna Ai Story",
    "url": "https://youtu.be/i6HYu0pg_XI",
-   "views": 16731483,
-   "perHour": 24794,
-   "times": 193.7,
-   "hours": 675,
+   "views": 16914514,
+   "perHour": 24305,
+   "times": 160,
+   "hours": 696,
    "short": true
   },
   {
    "title": "Class 9 Ki New Student Ne Kiya Top! 😱🏆 Sab Reh Gaye Shocked! 📚✨ #SchoolStory #Class9 #NewStudent",
    "channel": "Stories of Shazia ",
    "url": "https://youtu.be/gk0cSZBQTB4",
-   "views": 5764265,
-   "perHour": 6378,
-   "times": 152.4,
-   "hours": 904,
+   "views": 5807889,
+   "perHour": 6279,
+   "times": 153.5,
+   "hours": 925,
    "short": true
   },
   {
    "title": "राजा की असली पहचान का ऐसा रहस्य, जिसे जानकर पूरा दरबार हैरान रह गया! 😱👑 | Hindi Moral Story",
    "channel": "MotivationalBaba02",
    "url": "https://youtu.be/wRu6vj5bG7Y",
-   "views": 5988903,
-   "perHour": 6340,
-   "times": 133.2,
-   "hours": 945,
+   "views": 6024495,
+   "perHour": 6238,
+   "times": 129.1,
+   "hours": 966,
    "short": true
   },
   {
    "title": "💗✨ Fan Request Completed! 🥰🌸आपकी पसंद की कहानी, आपके लिए! ❤️📖#StoriesOfShazia #ai",
    "channel": "Stories of Shazia ",
    "url": "https://youtu.be/XfAl_HrLGdg",
-   "views": 4478946,
-   "perHour": 8617,
-   "times": 118.4,
-   "hours": 520,
+   "views": 4494787,
+   "perHour": 8309,
+   "times": 118.8,
+   "hours": 541,
    "short": true
   },
   {
    "title": "गरीबों की मौत का पाप राजा को नहीं, बल्कि गांव वालों को लगा! 😱 | सच्ची सीख देने वाली कहानी",
    "channel": "MotivationalBaba02",
    "url": "https://youtu.be/MP3IKfu81Xg",
-   "views": 4248802,
-   "perHour": 20752,
-   "times": 94.5,
-   "hours": 205,
-   "short": true
-  },
-  {
-   "title": "भिखारी का अपमान और किस्मत का इंसाफ#MoralStory #HindiKahani #InspirationalStory #Karma #LifeLesson",
-   "channel": "Ah anowar 08",
-   "url": "https://youtu.be/Qva4qgzaarw",
-   "views": 1051067,
-   "perHour": 1029,
-   "times": 76.1,
-   "hours": 1021,
+   "views": 4484863,
+   "perHour": 19857,
+   "times": 96.1,
+   "hours": 226,
    "short": true
   },
   {
    "title": "रात में गाँव में आया शेर 😱 | पापा का इंतज़ार ❤️ | 90s Emotional Moral Story #shorts #animation",
    "channel": "SM Kahani World",
    "url": "https://youtu.be/z5bUSXc_q0Y",
-   "views": 3897150,
-   "perHour": 11655,
-   "times": 65.8,
-   "hours": 334,
+   "views": 3902530,
+   "perHour": 10978,
+   "times": 65.9,
+   "hours": 355,
+   "short": true
+  },
+  {
+   "title": "भिखारी का अपमान और किस्मत का इंसाफ#MoralStory #HindiKahani #InspirationalStory #Karma #LifeLesson",
+   "channel": "Ah anowar 08",
+   "url": "https://youtu.be/Qva4qgzaarw",
+   "views": 1051107,
+   "perHour": 1008,
+   "times": 69.9,
+   "hours": 1043,
    "short": true
   },
   {
    "title": "माँ की रिटायरमेंट पार्टी में सिर्फ दाल-चावल… थाली देखकर रो पड़े सभी मेहमान! 🥹❤️ #Shorts #motivation",
    "channel": "StoryZaika",
    "url": "https://youtu.be/ciIhe4G_-X8",
-   "views": 1661680,
-   "perHour": 18154,
-   "times": 60,
-   "hours": 92,
-   "short": true
-  },
-  {
-   "title": "Marks Ka Pressure Ya Bachchon Ki Khushi? 💔🥺 | Emotional Story ❤️ #storiesofshazia",
-   "channel": "Stories of Shazia ",
-   "url": "https://youtu.be/y3jHX7KsdaQ",
-   "views": 2001361,
-   "perHour": 5689,
-   "times": 52.9,
-   "hours": 352,
+   "views": 1813098,
+   "perHour": 16095,
+   "times": 65.4,
+   "hours": 113,
    "short": true
   },
   {
    "title": "हर बार मैं ही क्यों पहल करूँ? 💔 | पति-पत्नी की एक अनोखी कहानी ❤️ | #StoriesOfShazia #husband_wife",
    "channel": "Stories of Shazia ",
    "url": "https://youtu.be/v4yC8EBJTjM",
-   "views": 1944467,
-   "perHour": 17416,
-   "times": 51.4,
-   "hours": 112,
+   "views": 2339082,
+   "perHour": 17618,
+   "times": 61.8,
+   "hours": 133,
+   "short": true
+  },
+  {
+   "title": "Marks Ka Pressure Ya Bachchon Ki Khushi? 💔🥺 | Emotional Story ❤️ #storiesofshazia",
+   "channel": "Stories of Shazia ",
+   "url": "https://youtu.be/y3jHX7KsdaQ",
+   "views": 2002999,
+   "perHour": 5371,
+   "times": 53,
+   "hours": 373,
+   "short": true
+  },
+  {
+   "title": "10th बोर्ड एग्जाम: तैयारी अभी नहीं तो कभी नहीं 📚🔥 #motivation #boardexam #shorts",
+   "channel": "Seyna Ai Story",
+   "url": "https://youtu.be/BjbK-NYDldc",
+   "views": 4892084,
+   "perHour": 5166,
+   "times": 46.3,
+   "hours": 947,
    "short": true
   }
  ],
- "shorts": [],
+ "shorts": [
+  {
+   "title": "सब भागे, पर भाइयों ने रस्सी नहीं छोड़ी | भाई का भरोसा | Emotional Story in Hindi",
+   "channel": "Baba Tales Ai ",
+   "url": "https://youtu.be/4Zaek7KdrS4",
+   "views": 4793036,
+   "perHour": 105592,
+   "times": 0,
+   "hours": 45,
+   "short": true
+  },
+  {
+   "title": "कागज़ का जहाज़ ❤️ | एक छोटी सी दोस्ती, जिसने दादी की जिंदगी बदल दी 🥹 | Hindi Emotional Story#cartoon",
+   "channel": "RNS CARTOONDUNIA",
+   "url": "https://youtu.be/CobnKSCwkpI",
+   "views": 8126599,
+   "perHour": 30879,
+   "times": 0,
+   "hours": 263,
+   "short": true
+  },
+  {
+   "title": "आधी रात मूली चोरी करती पकड़ी गई बहू! 😱 फिर हरे पत्तों ने खोला ऐसा राज़ कि मालिक ने दे दिया खेत! 🌙❤️",
+   "channel": "AI Family Drama",
+   "url": "https://youtu.be/ELuP2ojQbSM",
+   "views": 3042873,
+   "perHour": 28590,
+   "times": 0,
+   "hours": 106,
+   "short": true
+  },
+  {
+   "title": "20 Saal Baad Ek Deewar Ne Maa Ko Beta Lauta Diya 😭 | Aediyaan Neeche, Golu",
+   "channel": "ComoT Boxy",
+   "url": "https://youtu.be/6doGaaWN3MU",
+   "views": 4612672,
+   "perHour": 26098,
+   "times": 0,
+   "hours": 177,
+   "short": true
+  },
+  {
+   "title": "Tailor Ne Bridal Lehenga Kharab Kiya 😭 | Hindi Story #drama",
+   "channel": "Seyna Ai Story",
+   "url": "https://youtu.be/i6HYu0pg_XI",
+   "views": 16914514,
+   "perHour": 24305,
+   "times": 0,
+   "hours": 696,
+   "short": true
+  },
+  {
+   "title": "मायके और ससुराल में अंतर देखकर पति को आया समझ 😢 | Emotional Hindi Moral Story | 2D Animation #shorts",
+   "channel": "Ghibli days motion ",
+   "url": "https://youtu.be/jlMVQxhuoAE",
+   "views": 7246559,
+   "perHour": 22336,
+   "times": 0,
+   "hours": 324,
+   "short": true
+  },
+  {
+   "title": "Gaon Ka Pehla Pakka Ghar 90s Ki Emotional Hindi Nostalgia Story|| #90s #nostalgia #90severgreen",
+   "channel": "The Nostalgic Cafe",
+   "url": "https://youtu.be/lI7ec_itUEQ",
+   "views": 3345926,
+   "perHour": 21119,
+   "times": 0,
+   "hours": 158,
+   "short": true
+  },
+  {
+   "title": "गरीब बच्चे ने सांता से माँ के लिए माँगा स्वेटर 😢 | Christmas Story in Hindi #emotionalstory #ai",
+   "channel": "S_storyhub",
+   "url": "https://youtu.be/Aegg8meROTU",
+   "views": 2979172,
+   "perHour": 19424,
+   "times": 0,
+   "hours": 153,
+   "short": true
+  },
+  {
+   "title": "Shaadi Ke Din Dulhan Gayi Exam Dene 🎓 | Emotional Hindi Story #shorts",
+   "channel": "DM Tales",
+   "url": "https://youtu.be/DQDL-gVbpHA",
+   "views": 3515316,
+   "perHour": 17252,
+   "times": 0,
+   "hours": 204,
+   "short": true
+  },
+  {
+   "title": "जिस बहन से रोज लड़ता था, उसकी विदाई पर फूट-फूटकर रोया भाई 💔 | Bhai Behan Ka Pyar #shorts",
+   "channel": "Huda",
+   "url": "https://youtu.be/5GNs_o0lC2k",
+   "views": 8370681,
+   "perHour": 16288,
+   "times": 0,
+   "hours": 514,
+   "short": true
+  }
+ ],
  "instagram": [
   {
    "title": "The Original Symbol of Real and Pure Love ♥️",
    "url": "https://www.instagram.com/p/DPlSo6IjDoZ/",
-   "likes": 2203585,
+   "likes": 2202631,
    "comments": 2652,
-   "hours": 10649
-  },
-  {
-   "title": "हमे बचाना है - ",
-   "url": "https://www.instagram.com/tv/CQLlSBLh37f/",
-   "likes": 506111,
-   "comments": 9882,
-   "hours": 48518
+   "hours": 10670
   },
   {
    "title": "📖 एक छोटी सी बच्ची और बड़ा कारनामा – मैसम याह्या मोहम्मद की कहानी",
    "url": "https://www.instagram.com/p/DLpYFTZzZ_D/",
-   "likes": 209644,
-   "comments": 5881,
-   "hours": 13045
+   "likes": 209617,
+   "comments": 5880,
+   "hours": 13066
   },
   {
    "title": "\"जब दोस्त सेटल हो रहे होते हैं, और तुम अब भी तैयारी कर रहे होते हो…\"",
    "url": "https://www.instagram.com/p/DF0oRr0TU1u/",
-   "likes": 122290,
+   "likes": 122211,
    "comments": 4883,
-   "hours": 16520
+   "hours": 16541
   },
   {
    "title": "दादाजी की कमर पर 7 चाबियाँ लटकती थीं, पर घर में ताले सिर्फ 2 थे। जिस दिन मैंने कहा \"अब ज़िंदगी सेट है\", उस दिन उन्होंने वो गुच्छा मेरी हथेली",
    "url": "https://www.instagram.com/p/DeRyP3Iitxg/",
-   "likes": 114458,
+   "likes": 114419,
    "comments": 2777,
-   "hours": 1931
+   "hours": 1952
   },
   {
    "title": "सबसे बड़ी दौलत”",
    "url": "https://www.instagram.com/p/DLIad0Fz_2R/",
-   "likes": 115794,
+   "likes": 115764,
    "comments": 487,
-   "hours": 13353
+   "hours": 13374
   },
   {
    "title": "दादाजी के कुर्ते की दाईं जेब 40 साल तक नहीं खुली। जिस दिन खुली, उसमें बस एक पर्ची थी — और उसी पर्ची ने मेरी पूरी ज़िंदगी बदल दी। 💰\r",
    "url": "https://www.instagram.com/p/DeKCy6fCHAz/",
-   "likes": 106623,
+   "likes": 106604,
    "comments": 878,
-   "hours": 2003
+   "hours": 2025
   },
   {
    "title": "तेलंगणाच्या करिमनगर जिल्ह्यातील एका छोट्याशा गावात जन्मलेली अश्रिता ही एका सामान्य शेतकरी कुटुंबातील मुलगी. वडील शेतात राबणारे, आणि घरची परि",
    "url": "https://www.instagram.com/p/DL5ToDoTsku/",
-   "likes": 85088,
+   "likes": 85053,
    "comments": 155,
-   "hours": 12897
+   "hours": 12918
   }
  ],
  "ours": [
@@ -577,10 +712,10 @@
    "comments": 0
   },
   {
-   "title": "Jab jhoothi ameeri ki hawa nikal gayi! 💀",
-   "url": "https://www.facebook.com/reel/1170839875379611",
-   "views": 265,
-   "likes": 1,
+   "title": "Mukhia ne gareeb ka katora chheen liya! 🤯",
+   "url": "https://www.facebook.com/reel/1494820075513515",
+   "views": 267,
+   "likes": 0,
    "comments": 0
   }
  ],
@@ -592,142 +727,142 @@
    "videos": 92
   },
   {
+   "id": "hindi",
+   "name": "हिंदी अक्षरों वाला title",
+   "lift": 1.11,
+   "videos": 329
+  },
+  {
    "id": "number",
    "name": "title में संख्या",
    "lift": 1,
-   "videos": 96
-  },
-  {
-   "id": "emoji",
-   "name": "title में emoji",
-   "lift": 1,
-   "videos": 385
-  },
-  {
-   "id": "hindi",
-   "name": "हिंदी अक्षरों वाला title",
-   "lift": 1,
-   "videos": 328
+   "videos": 95
   },
   {
    "id": "short",
    "name": "50 अक्षर से छोटा title",
    "lift": 1,
-   "videos": 146
+   "videos": 147
   },
   {
    "id": "hashtag",
    "name": "title में hashtag",
    "lift": 1,
-   "videos": 376
+   "videos": 378
+  },
+  {
+   "id": "emoji",
+   "name": "title में emoji",
+   "lift": 0.91,
+   "videos": 384
   }
  ],
  "competitors": [
   {
    "name": "Emotional Kahaniya ",
-   "subs": 94700,
-   "normal": 32963,
+   "subs": 94800,
+   "normal": 32969,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "“गरीब दर्जिन ने कर दिया कमाल! 😱” #ButterflyDress #FashionDrama #designergown #ViralShorts #ytshorts",
     "channel": "Emotional Kahaniya ",
     "url": "https://youtu.be/HPOsokeSj9g",
-    "views": 10861136,
-    "perHour": 13503,
+    "views": 10862695,
+    "perHour": 13160,
     "times": 329.5,
-    "hours": 804,
+    "hours": 825,
     "short": true
    }
   },
   {
    "name": "MotivationalBaba02",
-   "subs": 60100,
-   "normal": 44948,
+   "subs": 60900,
+   "normal": 46678,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "राजा की असली पहचान का ऐसा रहस्य, जिसे जानकर पूरा दरबार हैरान रह गया! 😱👑 | Hindi Moral Story",
     "channel": "MotivationalBaba02",
     "url": "https://youtu.be/wRu6vj5bG7Y",
-    "views": 5988903,
-    "perHour": 6340,
-    "times": 133.2,
-    "hours": 945,
+    "views": 6024495,
+    "perHour": 6238,
+    "times": 129.1,
+    "hours": 966,
     "short": true
    }
   },
   {
    "name": "SM Kahani World",
    "subs": 27700,
-   "normal": 59239,
+   "normal": 59251,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "रात में गाँव में आया शेर 😱 | पापा का इंतज़ार ❤️ | 90s Emotional Moral Story #shorts #animation",
     "channel": "SM Kahani World",
     "url": "https://youtu.be/z5bUSXc_q0Y",
-    "views": 3897150,
-    "perHour": 11655,
-    "times": 65.8,
-    "hours": 334,
+    "views": 3902530,
+    "perHour": 10978,
+    "times": 65.9,
+    "hours": 355,
     "short": true
    }
   },
   {
    "name": "Ah anowar 08",
-   "subs": 103000,
-   "normal": 13814,
+   "subs": 104000,
+   "normal": 15046,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "क्या गरीब लड़का करोड़पति बनेगा? #Honesty #Humanity #HindiShorts #MoralStory",
     "channel": "Ah anowar 08",
     "url": "https://youtu.be/kLXyi7ARwrs",
-    "views": 3447624,
-    "perHour": 12372,
-    "times": 249.6,
-    "hours": 279,
+    "views": 3449245,
+    "perHour": 11506,
+    "times": 229.2,
+    "hours": 300,
     "short": true
    }
   },
   {
    "name": "Kahani Drama Point",
-   "subs": 28500,
-   "normal": 2787,
+   "subs": 32000,
+   "normal": 2831,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "जिस घर में नारी का अपमान होता है, वहाँ भगवान नहीं रहते! 😢🙏 | Hindi Moral Story",
     "channel": "Kahani Drama Point",
     "url": "https://youtu.be/MDmkKHDl410",
-    "views": 2908107,
-    "perHour": 9672,
-    "times": 1043.5,
-    "hours": 301,
+    "views": 3041708,
+    "perHour": 9453,
+    "times": 1074.4,
+    "hours": 322,
     "short": true
    }
   },
   {
    "name": "Seyna Ai Story",
-   "subs": 113000,
-   "normal": 86359,
+   "subs": 119000,
+   "normal": 105687,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Tailor Ne Bridal Lehenga Kharab Kiya 😭 | Hindi Story #drama",
     "channel": "Seyna Ai Story",
     "url": "https://youtu.be/i6HYu0pg_XI",
-    "views": 16731483,
-    "perHour": 24794,
-    "times": 193.7,
-    "hours": 675,
+    "views": 16914514,
+    "perHour": 24305,
+    "times": 160,
+    "hours": 696,
     "short": true
    }
   },
   {
    "name": "StoryZaika",
-   "subs": 10400,
+   "subs": 10700,
    "normal": 27712,
    "unit": "views",
    "shorts": 100,
@@ -735,106 +870,106 @@
     "title": "माँ की रिटायरमेंट पार्टी में सिर्फ दाल-चावल… थाली देखकर रो पड़े सभी मेहमान! 🥹❤️ #Shorts #motivation",
     "channel": "StoryZaika",
     "url": "https://youtu.be/ciIhe4G_-X8",
-    "views": 1661680,
-    "perHour": 18154,
-    "times": 60,
-    "hours": 92,
+    "views": 1813098,
+    "perHour": 16095,
+    "times": 65.4,
+    "hours": 113,
     "short": true
    }
   },
   {
    "name": "Stories of Shazia ",
-   "subs": 151000,
-   "normal": 37820,
+   "subs": 153000,
+   "normal": 37826,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Class 9 Ki New Student Ne Kiya Top! 😱🏆 Sab Reh Gaye Shocked! 📚✨ #SchoolStory #Class9 #NewStudent",
     "channel": "Stories of Shazia ",
     "url": "https://youtu.be/gk0cSZBQTB4",
-    "views": 5764265,
-    "perHour": 6378,
-    "times": 152.4,
-    "hours": 904,
+    "views": 5807889,
+    "perHour": 6279,
+    "times": 153.5,
+    "hours": 925,
     "short": true
    }
   },
   {
    "name": "AI short",
-   "subs": 276000,
-   "normal": 95388,
+   "subs": 299000,
+   "normal": 81018,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "#ShortDrama #MotivationalStory #HindiKahani #HindiStories #RealOwnerStory #RichVsPoor #MoralStori",
     "channel": "AI short",
     "url": "https://youtu.be/OPuAgYEBrP8",
-    "views": 1575417,
-    "perHour": 11140,
-    "times": 16.5,
-    "hours": 141,
+    "views": 1644521,
+    "perHour": 10118,
+    "times": 20.3,
+    "hours": 163,
     "short": true
    }
   },
   {
    "name": "Station to success",
-   "subs": 13300,
-   "normal": 129149,
+   "subs": 13800,
+   "normal": 129179,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Never Reveal Your Secrets to Everyone! 🤫 #LifeLesson #Motivation",
     "channel": "Station to success",
     "url": "https://youtu.be/lkhkGXjC5uw",
-    "views": 3462656,
-    "perHour": 11289,
-    "times": 26.8,
-    "hours": 307,
+    "views": 3590495,
+    "perHour": 10951,
+    "times": 27.8,
+    "hours": 328,
     "short": true
    }
   },
   {
    "name": "ComoT Boxy",
-   "subs": 38500,
-   "normal": 662358,
+   "subs": 40300,
+   "normal": 672910,
    "unit": "views",
    "shorts": 100,
    "best": {
     "title": "Usne Kaha Tha \"Kal Phir Udaana\"... 💔🪁 | Paanch Baje Ki Patang",
     "channel": "ComoT Boxy",
     "url": "https://youtu.be/9HgMCu5YyNQ",
-    "views": 9810682,
-    "perHour": 146694,
-    "times": 14.8,
-    "hours": 67,
+    "views": 10089329,
+    "perHour": 114656,
+    "times": 15,
+    "hours": 88,
     "short": true
    }
   },
   {
    "name": "MoralStory ",
-   "subs": 94200,
-   "normal": 321519,
+   "subs": 99300,
+   "normal": 349789,
    "unit": "views",
    "shorts": 100,
    "best": {
-    "title": "NASTIK LADKE KO BABA JI NE DIKHAYA CHAMATKAR! 🙏 #bhakti #devotional #shorts",
+    "title": "Neem Karoli Baba Ne Bina Dahej Ke Karwa Di Shaadi! 😱🙏 #bhakti #moralstories #devotional #shorts",
     "channel": "MoralStory ",
-    "url": "https://youtu.be/DvZHMLWEIg0",
-    "views": 3693966,
-    "perHour": 22481,
-    "times": 11.5,
-    "hours": 164,
+    "url": "https://youtu.be/CpmHy8xT0W4",
+    "views": 3925691,
+    "perHour": 92106,
+    "times": 11.2,
+    "hours": 43,
     "short": true
    }
   }
  ],
  "advice": [
   "सवाल वाला title वाले Shorts बाकी Shorts से 1.2 गुना चले (92 videos पर मापा गया)।",
-  "“गरीब दर्जिन ने कर दिया कमाल! 😱”: Title में 'गरीब' और 'कमाल' जैसे शब्दों का प्रयोग करें और thumbnail पर हैरान करने वाला चेहरा दिखाएं ताकि CTR बढ़े।",
-  "“पापा की डाँट भी किस्मत वालों को मिलती है 😢 | पिता का प्यार ”: Hook में ही कोई भावुक सवाल पूछें, जैसे 'क्या आपने कभी अपने पिता को रोते देखा है?' ताकि लोग अंत तक रुकें।",
-  "“Tailor Ne Bridal Lehenga Kharab Kiya 😭 | Hindi Story”: Thumbnail पर 'Lehenga' या 'Bridal' का close-up लगाएं और title में इमोजी का इस्तेमाल करें ताकि वीडियो का appeal बढ़े।",
-  "“Class 9 Ki New Student Ne Kiya Top! 😱🏆 Sab Reh Gaye Shocke”: Title में 'Shocked' या 'Top' जैसे शब्दों के साथ एक नंबर का उपयोग करें, जैसे 'Class 9 के छात्र ने कैसे किया ये कारनामा?'",
-  "“दादाजी के कुर्ते की दाईं जेब 40 साल तक नहीं खुली। जिस दिन खु”: कहानी की शुरुआत में ही एक रहस्यमयी वस्तु (जैसे पुरानी पर्ची या चाबी) दिखाएं ताकि दर्शक उत्सुकता में पूरी वीडियो देखें।"
+  "सिग्नल “पापा की डाँट भी किस्मत वालों को मिलती है 😢 | पिता का प्यार ” की तरह अपने title में इमोशनल सवाल का इस्तेमाल करें जिससे दर्शक तुरंत जुड़ सकें और watch time बढ़े।",
+  "सिग्नल “गरीब दर्जिन ने कर दिया कमाल! 😱” की तरह title में चौंकाने वाले शब्दों और emojis का प्रयोग करें ताकि click-through rate बेहतर हो।",
+  "सिग्नल “सब भागे, पर भाइयों ने रस्सी नहीं छोड़ी | भाई का भरोसा | Emot” की तरह शुरुआती 3 सेकंड में हुक मजबूत रखें ताकि लोग बीच में वीडियो छोड़कर न जाएं।",
+  "सिग्नल “दादाजी की कमर पर 7 चाबियाँ लटकती थीं, पर घर में ताले सिर्फ 2” की तरह रिश्तों और पुरानी यादों पर आधारित कहानियों के साथ strong caption लिखें जो कमेंट्स बढ़ाएं।",
+  "सिग्नल “रात में गाँव में आया शेर 😱 | पापा का इंतज़ार ❤️ | 90s Emoti” की तरह गांव के माहौल और पारिवारिक भावनाओं को अपनी thumbnail में साफ और आकर्षक तरीके से दिखाएं।"
  ],
  "seo": [
   {
